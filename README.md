@@ -1,10 +1,10 @@
 # Shilpa’s machine learning site
 
-Hugo Extended 0.139.4 and PaperMod v8.0. The theme is a pinned Git submodule.
+Hugo Extended 0.135.0 and PaperMod v8.0. The theme is a pinned Git submodule.
 
 ## Preview locally
 
-Install Git and Hugo Extended (on macOS, `brew install hugo` installs the current release). For identical builds use the version in the workflow.
+Install Git and Hugo Extended 0.135.0 from https://github.com/gohugoio/hugo/releases/tag/v0.135.0. PaperMod v8.0 uses site.Social, which triggers a build error starting in Hugo 0.136.0.
 
 ```sh
 git clone --recurse-submodules https://github.com/shilpagopi1/shilpagopi1.github.io.git
@@ -38,6 +38,6 @@ Edit content/about.md and content/research.md directly. Add verified links to Ab
 
 ## GitHub Pages
 
-Create an empty GitHub repository named shilpagopi1.github.io under shilpagopi1 if needed. In Settings → Pages select GitHub Actions as the source. Push main with `git push -u origin main`. The Pages workflow builds and deploys every push to main and can also run manually from Actions.
+In Settings → Pages select GitHub Actions as the source. Push main with `git push -u origin main`. The workflow builds and deploys each push to main.
 
 The site will be available at https://shilpagopi1.github.io/ after deployment. The workflow reads the base URL from GitHub Pages.

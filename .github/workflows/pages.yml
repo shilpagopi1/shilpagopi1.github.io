@@ -25,7 +25,7 @@ jobs:
           submodules: recursive
       - uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.139.4'
+          hugo-version: '0.135.0'
           extended: true
       - uses: actions/configure-pages@v5
         id: pages
@@ -33,7 +33,7 @@ jobs:
         run: |
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
           for file in index.html index.xml index.json about/index.html research/index.html articles/index.html articles/index.xml tags/index.html search/index.html; do
-            test -s "public/$file"
+            test -s "public/$file" || { echo "::error::Missing or empty public/$file"; exit 1; }
           done
       - uses: actions/upload-pages-artifact@v3
         with:

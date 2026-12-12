@@ -7,8 +7,8 @@ Hugo Extended 0.139.4 and PaperMod v8.0. The theme is a pinned Git submodule.
 Install Git and Hugo Extended (on macOS, `brew install hugo` installs the current release). For identical builds use the version in the workflow.
 
 ```sh
-git clone --recurse-submodules https://github.com/shilpa-gopi/shilpagopi.github.io.git
-cd shilpagopi.github.io
+git clone --recurse-submodules https://github.com/shilpa-gopi/shilpa-gopi.github.io.git
+cd shilpa-gopi.github.io
 git submodule update --init --recursive
 hugo server -D
 ```
@@ -38,8 +38,6 @@ Edit content/about.md and content/research.md directly. Add verified links to Ab
 
 ## GitHub Pages
 
-Create an empty GitHub repository named shilpagopi.github.io under shilpa-gopi if needed. In Settings → Pages select GitHub Actions as the source. Push main with `git push -u origin main`. The Pages workflow builds and deploys every push to main and can also run manually from Actions.
+Create an empty GitHub repository named shilpa-gopi.github.io under shilpa-gopi if needed. In Settings → Pages select GitHub Actions as the source. Push main with `git push -u origin main`. The Pages workflow builds and deploys every push to main and can also run manually from Actions.
 
-Expected project URL: https://shilpa-gopi.github.io/shilpagopi.github.io/
-
-For the root URL https://shilpa-gopi.github.io/ use the repository name shilpa-gopi.github.io and update origin, the clone command and baseURL. Deployment takes the actual base URL from GitHub Pages.
+The site will be available at https://shilpa-gopi.github.io/ after deployment. The workflow reads the base URL from GitHub Pages.

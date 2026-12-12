@@ -1,0 +1,43 @@
+baseURL: https://shilpa-gopi.github.io/shilpagopi.github.io/
+title: Shilpa
+languageCode: en
+theme: PaperMod
+
+outputs:
+  home: [HTML, RSS, JSON]
+taxonomies:
+  tag: tags
+
+menu:
+  main:
+    - {name: Home, pageRef: /, weight: 10}
+    - {name: About, pageRef: /about, weight: 20}
+    - {name: Research, pageRef: /research, weight: 30}
+    - {name: Articles, pageRef: /articles, weight: 40}
+    - {name: Tags, pageRef: /tags, weight: 50}
+    - {name: Search, pageRef: /search, weight: 60}
+
+params:
+  description: Machine learning research projects and articles by Shilpa.
+  defaultTheme: auto
+  mainSections: [articles]
+  homeInfoParams:
+    Title: Machine learning research
+    Content: "Explore [Theory Lab](research/) or browse [articles](articles/) on machine learning."
+  socialIcons:
+    - {name: github, url: 'https://github.com/shilpa-gopi'}
+    - {name: rss, url: 'index.xml'}
+  ShowCodeCopyButtons: true
+  ShowReadingTime: true
+  ShowToc: true
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$'], ['\[', '\]']]
+          inline: [['\(', '\)']]

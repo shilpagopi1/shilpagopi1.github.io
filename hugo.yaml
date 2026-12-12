@@ -1,4 +1,4 @@
-baseURL: https://shilpa-gopi.github.io/
+baseURL: https://shilpagopi1.github.io/
 title: Shilpa
 languageCode: en
 theme: PaperMod
@@ -25,7 +25,7 @@ params:
     Title: Machine learning research
     Content: "Explore [Theory Lab](research/) or browse [articles](articles/) on machine learning."
   socialIcons:
-    - {name: github, url: 'https://github.com/shilpa-gopi'}
+    - {name: github, url: 'https://github.com/shilpagopi1'}
     - {name: rss, url: 'index.xml'}
   ShowCodeCopyButtons: true
   ShowReadingTime: true

@@ -6,4 +6,4 @@ hideMeta: true
 
 ## Theory Lab
 
-Project overview coming soon. [View Theory Lab on GitHub](https://github.com/shilpa-gopi/theory-lab).
+Project overview coming soon. [View Theory Lab on GitHub](https://github.com/shilpagopi1/theory-lab).

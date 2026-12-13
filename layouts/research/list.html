@@ -1,9 +1,7 @@
 {{ define "main" }}
 {{ partial "research-header.html" . }}
-  {{ .Content }}
+  <div class="research-intro">{{ .Content }}</div>
   {{ partial "research-topics.html" . }}
-  {{ range .RegularPages }}
-    {{ partial "research-entry.html" . }}
-  {{ end }}
+  {{ partial "research-projects.html" .RegularPages }}
 </div>
 {{ end }}

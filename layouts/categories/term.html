@@ -1,10 +1,16 @@
 {{ define "main" }}
 {{ partial "research-header.html" . }}
 {{ $projects := where .Pages "Section" "research" }}
-{{ if $projects }}{{ partial "research-topics.html" . }}{{ end }}
-{{ range .Pages }}
+{{ if $projects }}
+  {{ partial "research-topics.html" . }}
+  {{ partial "research-projects.html" $projects }}
+{{ end }}
+{{ range where .Pages "Section" "ne" "research" }}
   {{ if or (not .Params.project) (not (where $projects "File.ContentBaseName" .Params.project)) }}
-    {{ partial "research-entry.html" . }}
+    <article>
+      <h2 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Summary | plainify }}</p>
+    </article>
   {{ end }}
 {{ end }}
 </div>

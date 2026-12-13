@@ -6,15 +6,6 @@
 .research-page ul { padding-inline-start: 1.2rem; }
 .research-page li { margin-bottom: .8rem; padding-inline-start: .25rem; }
 .research-page li::marker { color: var(--secondary); }
-.research-page .related-title {
-  margin-top: 1.8rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  font-size: 1rem;
-  font-weight: 600;
-}
-.research-page .related-links { list-style: none; padding: 0; }
-.research-page .related-links li { padding: 0; }
 .research-topics {
   display: flex;
   flex-wrap: wrap;
@@ -31,4 +22,39 @@
 }
 .research-page .research-topics a:not([aria-current]):not(:hover) { color: var(--secondary); }
 .research-page .research-topics a:is([aria-current], :hover) { border-bottom-color: currentColor; }
-.research-page article + article { margin-top: 2rem; }
+.research-intro, .project-meta {
+  color: var(--secondary);
+  font-size: .9rem;
+}
+.research-page:has(.research-intro) h1 { margin-bottom: .5rem; }
+.research-year { margin: 1.4rem 0 .7rem; font-size: 1.15rem; }
+.project-card {
+  background: var(--entry);
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+.project-card h3 { font-size: 1.05rem; line-height: 1.4; margin-top: .35rem; }
+.project-card .project-description { margin: .4rem 0; font-size: .94rem; }
+.project-links { display: flex; flex-wrap: wrap; margin-top: .25rem; font-size: .92rem; }
+.project-links a + a::before, .project-meta time + span::before {
+  content: "·";
+  margin: 0 .45rem;
+  color: var(--secondary);
+}
+.project-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+  margin-top: .75rem;
+  padding-top: .65rem;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.project-card summary::-webkit-details-marker { display: none; }
+.project-card summary::after { content: "+"; font-size: 1.2rem; line-height: 1; }
+.project-card details[open] summary::after { content: "−"; }
+.project-card summary:hover { color: var(--reading-link); }

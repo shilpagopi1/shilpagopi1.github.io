@@ -1,0 +1,12 @@
+<div class="project-meta">
+  {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time>{{ end }}
+  {{ with .Params.projectStatus }}<span>{{ . }}</span>{{ end }}
+</div>
+<div class="project-links">
+  {{ $articles := where (where site.RegularPages "Section" "articles") "Params.project" .File.ContentBaseName }}
+  {{ range $articles }}
+    <a href="{{ .RelPermalink }}">{{ if eq (len $articles) 1 }}Research article{{ else }}{{ .Title }}{{ end }}{{ if .Draft }} (draft){{ end }}</a>
+  {{ end }}
+  {{ with .Params.repository }}<a href="{{ . }}">Code</a>{{ end }}
+  {{ with .Params.paper }}<a href="{{ . }}">Original paper</a>{{ end }}
+</div>

@@ -1,5 +1,5 @@
 {{ define "main" }}
 {{ partial "research-header.html" . }}
-  <article>{{ .Content }}</article>
+  <article>{{ partial "project-links.html" . }}{{ .Content }}</article>
 </div>
 {{ end }}

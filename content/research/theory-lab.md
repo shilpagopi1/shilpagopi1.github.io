@@ -1,12 +1,19 @@
 ---
-title: Theory Lab
-summary: How does giving Qwen3-4B a mathematical rule change its accuracy and reasoning cost on coin-toss problems?
+title: Theory-Assisted Reasoning in Small Language Models
+date: 2026-12-13
+projectStatus: Completed
+paper: https://arxiv.org/abs/2611.34751
+repository: https://github.com/shilpagopi1/theory-lab
+summary: Investigating theory utility, reasoning efficiency and symbolic execution failures using Qwen3-4B.
 categories: [LLM Reasoning]
 showToc: false
 hideMeta: true
 ---
+Inspired by Jun Gao and Shuchao Bi's paper, What Is a Theory Worth to an LLM Solver? Measuring, Inducing, and Merging Theories in Context, this project investigates how mathematical knowledge supplied at inference time influences the reasoning capabilities of small language models.
 
-In this small-scale reproduction and extension of work on theory-assisted reasoning, I tested how Qwen3-4B uses a mathematical rule to calculate the expected waiting time for a pattern of heads and tails. I also examined where the model went wrong when applying the rule.
+Using Qwen3-4B, I explored theory induction, different representations of mathematical knowledge, reasoning efficiency and the limitations of symbolic execution.
+
+The study involved 630 inference attempts across seven experimental conditions and three decoding seeds.
 
 **Key findings**
 
@@ -15,6 +22,6 @@ In this small-scale reproduction and extension of work on theory-assisted reason
 - **Theory representation** - The model achieved 83.3% accuracy with Python and 78.9% with a formula, compared with 20% for step-by-step instructions in prose.
 - **Symbolic execution** - Character-counting errors accounted for 26 of the 34 failures (76.5%) across the formula and Python conditions.
 
-[View on GitHub](https://github.com/shilpagopi1/theory-lab)
+**Reference**
 
-{{< project-articles >}}
+Gao, J., & Bi, S. (2026). *What Is a Theory Worth to an LLM Solver? Measuring, Inducing, and Merging Theories in Context.* [arXiv:2611.34751]({{< param paper >}}) [cs.AI]. [DOI 10.48550/arXiv.2611.34751](https://doi.org/10.48550/arXiv.2611.34751)

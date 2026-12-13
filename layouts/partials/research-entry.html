@@ -1,9 +1,12 @@
-<article>
-  {{ if eq .Section "research" }}
-    <h2 class="project-title" id="{{ .File.ContentBaseName }}">{{ .Title }}</h2>
-    {{ .Content }}
-  {{ else }}
-    <h2 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p>{{ .Summary | plainify }}</p>
+<article class="project-card" id="{{ .File.ContentBaseName }}">
+  {{ with .Params.categories }}<div class="project-meta">{{ delimit . " · " }}</div>{{ end }}
+  <h3>{{ .Title }}</h3>
+  <p class="project-description">{{ .Summary | plainify }}</p>
+  {{ partial "project-links.html" . }}
+  {{ with .Content }}
+    <details>
+      <summary><span>Project details and findings</span></summary>
+      {{ . }}
+    </details>
   {{ end }}
 </article>

@@ -246,7 +246,9 @@ The next comparison I’d like to make is between reading the Python function an
 
 ## Code and reproducibility
 
-[Theory Lab](https://github.com/shilpagopi1/theory-lab) · [Experiment 003 configuration](https://github.com/shilpagopi1/theory-lab/blob/main/experiments/exp003_robustness.yaml) · [Per-seed results](https://github.com/shilpagopi1/theory-lab/blob/main/results/reproductions/exp003_robustness/robustness-01/summary_by_seed.csv)
+{{< article-info >}}
+
+[Experiment 003 configuration](https://github.com/shilpagopi1/theory-lab/blob/main/experiments/exp003_robustness.yaml) · [Per-seed results](https://github.com/shilpagopi1/theory-lab/blob/main/results/reproductions/exp003_robustness/robustness-01/summary_by_seed.csv)
 
 <!-- TODO: Check reproduction commands and links before publication. Verify the repeated-ending classification and tokenisation against the full prompts. -->
 

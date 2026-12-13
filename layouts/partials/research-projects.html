@@ -1,0 +1,6 @@
+{{ range .GroupByDate "2006" }}
+  {{ if ne .Key "0001" }}<h2 class="research-year">{{ .Key }}</h2>{{ end }}
+  {{ range .Pages }}
+    {{ partial "research-entry.html" . }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,22 @@
+{{- $page := .Page -}}
+<div class="article-info">
+  {{- if gt $page.Lastmod $page.Date }}
+    <p>Last updated <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod.Format "2 January 2006" }}</time></p>
+  {{- end }}
+  {{- with $page.Params.project }}
+    {{- with site.GetPage (printf "/research/%s" .) }}
+      {{- with .Params.repository }}
+        <p><a href="{{ . }}">View implementation on GitHub</a></p>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  <details>
+    <summary>Cite this article (BibTeX)</summary>
+    <pre><code>@misc{gopi{{ $page.Date.Year }}-{{ path.Base $page.RelPermalink }},
+  author = {Shilpa Gopi},
+  title  = {{ "{{" }}{{ $page.Title }}{{ "}}" }},
+  year   = { {{- $page.Date.Year -}} },
+  url    = {https://shilpagopi1.github.io{{ $page.RelPermalink }}}
+}</code></pre>
+  </details>
+</div>

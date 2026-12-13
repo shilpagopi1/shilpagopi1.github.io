@@ -28,6 +28,7 @@ params:
   socialIcons:
     - {name: github, url: 'https://github.com/shilpagopi1'}
     - {name: linkedin, url: "https://www.linkedin.com/in/gshilpa3/"}
+    - {name: email, url: "mailto:shilpag.398ckm@gmail.com"}
     - {name: rss, url: 'index.xml'}
   ShowCodeCopyButtons: true
   ShowReadingTime: true

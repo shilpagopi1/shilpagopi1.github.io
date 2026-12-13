@@ -32,9 +32,17 @@ For a post with images, use content/articles/my-topic/index.md instead of my-top
 {{< figure src="plot.png" alt="Description of the plot" caption="Figure 1. Caption." >}}
 ```
 
+## Research articles
+
+The article archetype includes `{{< article-info >}}`. Keep it at the end of the article or move it into the reproducibility section. It generates a BibTeX citation using the article title, year and public URL.
+
+- Set `project: theory-lab` on an article to associate it with content/research/theory-lab.md. Set `repository` on the project to the public implementation URL.
+- When you revise an article, add or change `lastmod: YYYY-MM-DD` in its front matter. Use the actual revision date and keep the original publication date. Later dates appear in the article information block.
+- The About contact links and homepage icons use the LinkedIn and email entries in `params.socialIcons`. These are public.
+
 ## Profiles and pages
 
-Edit content/about.md and content/research.md directly. Add verified links to About, for example `[Hugging Face](https://huggingface.co/YOUR_HANDLE)`. For supported icons, append entries under params.socialIcons in hugo.yaml, e.g. `- {name: linkedin, url: 'https://www.linkedin.com/in/YOUR_HANDLE/'}`. The main feed is index.xml and the article feed is articles/index.xml.
+Edit content/about.md and content/research/theory-lab.md directly. Add verified links to About, for example `[Hugging Face](https://huggingface.co/YOUR_HANDLE)`. For supported icons, append entries under params.socialIcons in hugo.yaml, e.g. `- {name: linkedin, url: 'https://www.linkedin.com/in/YOUR_HANDLE/'}`. The main feed is index.xml and the article feed is articles/index.xml.
 
 ## GitHub Pages
 

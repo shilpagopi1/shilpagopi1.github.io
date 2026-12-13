@@ -1,0 +1,9 @@
+<p>
+{{- range site.Params.socialIcons -}}
+  {{- if eq .name "linkedin" -}}
+    <a href="{{ .url }}">LinkedIn</a>
+  {{- else if eq .name "email" -}}
+    · <a href="{{ .url }}">{{ strings.TrimPrefix "mailto:" .url }}</a>
+  {{- end -}}
+{{- end -}}
+</p>

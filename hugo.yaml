@@ -27,6 +27,7 @@ params:
     Content: "Reading research. Reproducing ideas. Learning through experiments."
   socialIcons:
     - {name: github, url: 'https://github.com/shilpagopi1'}
+    - {name: linkedin, url: "https://www.linkedin.com/in/gshilpa3/"}
     - {name: rss, url: 'index.xml'}
   ShowCodeCopyButtons: true
   ShowReadingTime: true

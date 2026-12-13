@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "research-header.html" . }}
+{{ $projects := where .Pages "Section" "research" }}
+{{ if $projects }}{{ partial "research-topics.html" . }}{{ end }}
+{{ range .Pages }}
+  {{ if or (not .Params.project) (not (where $projects "File.ContentBaseName" .Params.project)) }}
+    {{ partial "research-entry.html" . }}
+  {{ end }}
+{{ end }}
+</div>
+{{ end }}

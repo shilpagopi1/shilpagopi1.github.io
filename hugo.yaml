@@ -6,6 +6,7 @@ theme: PaperMod
 outputs:
   home: [HTML, RSS, JSON]
 taxonomies:
+  category: categories
   tag: tags
 
 menu:
@@ -23,7 +24,7 @@ params:
   mainSections: [articles]
   homeInfoParams:
     Title: Machine learning research
-    Content: "Explore [Theory Lab](research/) or browse [articles](articles/) on machine learning."
+    Content: "Explore [Theory Lab](research/theory-lab/) or browse [articles](articles/) on machine learning."
   socialIcons:
     - {name: github, url: 'https://github.com/shilpagopi1'}
     - {name: rss, url: 'index.xml'}

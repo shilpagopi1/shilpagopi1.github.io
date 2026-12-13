@@ -1,0 +1,80 @@
+{{- $style := resources.Get "coin-pattern.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<div class="coin-pattern">
+  <strong>Try it yourself</strong>
+  <label>Enter any sequence of heads and tails (H or T)
+    <input type="text" value="HHHHHT" maxlength="64" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Coin pattern, up to 64 heads or tails">
+  </label>
+  <div class="coin-examples" role="group" aria-label="Example patterns">
+    {{ range slice "HHHH" "HHHT" "HTHT" "HTHTHT" "HHHHHH" }}
+    <button type="button">{{ . }}</button>
+    {{ end }}
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="coin-error"></div>
+    <dl>
+      <div><dt>Expected tosses</dt><dd>64</dd></div>
+      <div><dt>Sequence length</dt><dd>6</dd></div>
+    </dl>
+  </div>
+  <div class="coin-details">
+    <div class="coin-grid">
+    <table aria-label="Prefix and suffix contributions">
+      <thead><tr><th>Length</th><th>Prefix</th><th>Suffix</th><th>Contribution</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <div class="coin-sum"></div>
+  </div>
+  <noscript>Enable JavaScript to try other patterns.</noscript>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const input = box.querySelector('input');
+  const buttons = box.querySelectorAll('button');
+  const [tosses, length] = box.querySelectorAll('dd');
+  function update() {
+    const s = input.value.toUpperCase().replace(/\s/g, '');
+    const valid = /^[HT]+$/.test(s);
+    box.querySelector('.coin-error').textContent =
+      valid || !s ? '' : 'Use only H and T.';
+    input.setAttribute('aria-invalid', String(!!s && !valid));
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === s)));
+    const rows = box.querySelector('tbody');
+    const sum = box.querySelector('.coin-sum');
+    box.querySelector('.coin-details').hidden = !valid;
+    rows.replaceChildren();
+    sum.replaceChildren();
+    let total = 0n;
+    if (valid) {
+      sum.innerHTML = '<i>E</i>(<i>s</i>) = ';
+      for (let k = 1; k <= s.length; k++) {
+        const prefix = s.slice(0, k);
+        const suffix = s.slice(-k);
+        const value = prefix === suffix ? 2n ** BigInt(k) : 0n;
+        const row = rows.insertRow();
+        for (const item of [k, prefix, suffix, value.toLocaleString('en-GB')]) {
+          row.insertCell().textContent = item;
+        }
+        if (value) {
+          row.className = 'match';
+          const exponent = document.createElement('sup');
+          exponent.textContent = k;
+          sum.append(total ? ' + 2' : '2', exponent);
+          total += value;
+        }
+      }
+    }
+    tosses.textContent = valid ? total.toLocaleString('en-GB') : '—';
+    if (valid) sum.append(' = ', tosses.textContent);
+    length.textContent = valid ? s.length : '—';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    input.value = button.textContent;
+    update();
+  }));
+  input.addEventListener('input', update);
+  update();
+})();
+</script>

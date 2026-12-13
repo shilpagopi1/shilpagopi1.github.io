@@ -1,0 +1,9 @@
+<article>
+  {{ if eq .Section "research" }}
+    <h2 class="project-title" id="{{ .File.ContentBaseName }}">{{ .Title }}</h2>
+    {{ .Content }}
+  {{ else }}
+    <h2 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary | plainify }}</p>
+  {{ end }}
+</article>

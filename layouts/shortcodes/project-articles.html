@@ -1,0 +1,8 @@
+{{ with where (where site.RegularPages "Section" "articles") "Params.project" $.Page.File.ContentBaseName }}
+<h3 class="related-title">Related articles</h3>
+<ul class="related-links">
+  {{ range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} (draft){{ end }}</li>
+  {{ end }}
+</ul>
+{{ end }}

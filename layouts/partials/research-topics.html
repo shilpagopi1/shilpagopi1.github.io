@@ -1,0 +1,10 @@
+<nav class="research-topics" aria-label="Research topics">
+  {{ with site.GetPage "/research" }}
+    <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>All topics</a>
+  {{ end }}
+  {{ range site.Taxonomies.categories.Alphabetical }}
+    {{ if where .Pages "Section" "research" }}
+      <a href="{{ .Page.RelPermalink }}"{{ if eq $.RelPermalink .Page.RelPermalink }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+    {{ end }}
+  {{ end }}
+</nav>

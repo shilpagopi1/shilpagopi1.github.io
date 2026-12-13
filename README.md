@@ -19,7 +19,7 @@ For an existing checkout, start with the submodule command. Open the URL Hugo pr
 
 1. Run `hugo new content articles/my-topic.md`.
 2. Edit the file in content/articles. Set the title, date, a short summary and tags such as `tags: [optimization, theory]`. Use level-two and level-three headings for the table of contents.
-3. Preview with `hugo server -D`. The draft on mean squared error demonstrates math, a Markdown table and a fenced Python block.
+3. Preview with `hugo server -D`.
 4. Set `draft: false` and check that the date is not in the future. Commit the article and any images, then push to main. Hugo updates search, tags and RSS during the build.
 
 Set `math: true` to load MathJax from jsDelivr. Use `\(x^2\)` inline and `$$` on separate lines around display equations. Add a language after the opening code fence for highlighting.

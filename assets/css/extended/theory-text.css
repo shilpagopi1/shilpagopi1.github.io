@@ -1,0 +1,13 @@
+.post-content .theory-text { min-width: 10rem; }
+.theory-text summary { cursor: pointer; font-weight: 500; }
+.post-content .theory-text pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .83rem/1.5 monospace;
+  margin: .5rem 0;
+  padding: .6rem;
+  background: var(--code-bg);
+  color: var(--primary);
+  border-radius: var(--radius);
+}
+.post-content table:has(.theory-text) :is(td, th) { vertical-align: top; }

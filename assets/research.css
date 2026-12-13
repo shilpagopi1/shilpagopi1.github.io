@@ -1,11 +1,6 @@
-.research-page {
-  max-width: 42rem;
-  margin: 1rem auto 3rem;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.research-page h1 { margin-bottom: 1.5rem; font-size: 1.8rem; line-height: 1.25; }
-.research-page h3, .research-page .project-title { margin: .35rem 0 .75rem; font-size: 1.28rem; line-height: 1.4; }
+.research-page { margin: 1rem auto 3rem; }
+.research-page h1 { margin-bottom: 1.5rem; }
+.research-page .project-title { margin: .35rem 0 .75rem; }
 .research-page p { margin: .9rem 0; }
 .research-page strong { font-weight: 600; }
 .research-page ul { padding-inline-start: 1.2rem; }
@@ -20,10 +15,6 @@
 }
 .research-page .related-links { list-style: none; padding: 0; }
 .research-page .related-links li { padding: 0; }
-.research-page a { color: #236458; }
-.dark .research-page a { color: #8cd3bf; }
-.research-page a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
-
 .research-topics {
   display: flex;
   flex-wrap: wrap;

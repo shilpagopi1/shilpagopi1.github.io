@@ -1,0 +1,46 @@
+:root {
+  --main-width: 42rem;
+  --reading-link: #236458;
+}
+.dark { --reading-link: #8cd3bf; }
+
+.main {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.main :is(h1, h2, h3, strong) { font-weight: 600; }
+.main .home-info .entry-header h1,
+.main .page-header h1,
+.main .post-title,
+.main .research-page h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.main .home-info .entry-content {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+.main :is(.post-content h2, .entry-header h2, .research-page .project-title) {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.main .post-content h2 { margin: 2rem 0 .9rem; }
+.main .post-content h3 { font-size: 1.125rem; }
+.main .entry-content { font-size: 1rem; line-height: 1.65; }
+.main .post-content { color: var(--primary); }
+.main .post-content > p { margin: .9rem 0; }
+.main .post-content > ul { padding-inline-start: 1.2rem; }
+.main .post-content > ul > li { margin: 0 0 .8rem; padding-inline-start: .25rem; }
+.main .post-content li::marker { color: var(--secondary); }
+:is(.post-content, .research-page, .toc) a {
+  color: var(--reading-link);
+  box-shadow: none;
+}
+.post-content a code { box-shadow: none; }
+:is(.post-content, .research-page, .toc) a:is(:hover, :focus-visible) {
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

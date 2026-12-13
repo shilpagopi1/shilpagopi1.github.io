@@ -23,8 +23,8 @@ params:
   defaultTheme: auto
   mainSections: [articles]
   homeInfoParams:
-    Title: Machine learning research
-    Content: "Explore [Theory Lab](research/theory-lab/) or browse [articles](articles/) on machine learning."
+    Title: "Machine Learning Engineer | Independent AI Research & Exploration"
+    Content: "Reading research. Reproducing ideas. Learning through experiments."
   socialIcons:
     - {name: github, url: 'https://github.com/shilpagopi1'}
     - {name: rss, url: 'index.xml'}

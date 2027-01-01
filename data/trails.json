@@ -214,6 +214,7 @@
   },
   {
     "id": "gpt",
+    "kind": "Technical report",
     "label": "GPT",
     "year": 2018,
     "topic": "Transformers",
@@ -263,5 +264,219 @@
       "positive"
     ],
     "architecture": "Encoder-decoder"
+  },
+  {
+    "id": "rag",
+    "label": "RAG",
+    "year": 2020,
+    "topic": "Retrieval",
+    "title": "Retrieval-augmented generation (RAG)",
+    "kind": "Research paper",
+    "citation": "Lewis et al. · Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "url": "https://arxiv.org/abs/2005.11401",
+    "idea": "Retrieve passages relevant to a question and let a generator use them to answer. A restaurant can update its opening hours in the search index without retraining the generator.",
+    "limitation": "If retrieval selects an outdated menu, the model may confidently repeat last year’s hours.",
+    "diagram": [
+      "When does the café close?",
+      "Retrieve the current listing",
+      "Sunday hours: 9 am to 4 pm",
+      "It closes at 4 pm on Sunday."
+    ]
+  },
+  {
+    "id": "gpt3",
+    "label": "GPT-3",
+    "year": 2020,
+    "topic": "LLMs",
+    "title": "GPT-3 · Few-shot learning",
+    "kind": "Research paper",
+    "citation": "Brown et al. · Language Models are Few-Shot Learners",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "idea": "Give the model a few labelled examples in the prompt. It can continue the pattern on a new review without a weight update. This is called in-context learning.",
+    "limitation": "Changing the order or wording of the examples can change the prediction.",
+    "diagram": [
+      "“Delicious” → positive",
+      "“Bland” → negative",
+      "“Loved it” → ?",
+      "positive"
+    ]
+  },
+  {
+    "id": "lora",
+    "label": "LoRA",
+    "year": 2021,
+    "topic": "LLMs",
+    "title": "LoRA · Low-rank adaptation",
+    "kind": "Research paper",
+    "citation": "Hu et al. · LoRA: Low-Rank Adaptation of Large Language Models",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "idea": "Freeze a pretrained weight matrix W. Learn a small update as the product of two thin matrices, B and A. For a new task, store the two smaller matrices alongside the shared model.",
+    "limitation": "A very small rank restricts which weight updates the model can learn. The base model still needs to fit in memory.",
+    "diagram": [
+      "Input x",
+      "Frozen W  |  Train A, B",
+      "Wx  |  B(Ax)",
+      "Add both results"
+    ]
+  },
+  {
+    "id": "flan",
+    "label": "FLAN",
+    "year": 2021,
+    "topic": "LLMs",
+    "title": "FLAN · Instruction tuning",
+    "kind": "Research paper",
+    "citation": "Wei et al. · Finetuned Language Models Are Zero-Shot Learners",
+    "url": "https://arxiv.org/abs/2109.01652",
+    "idea": "Train on many tasks described in ordinary language. The model learns to use the instruction to decide what to do, even on some tasks held out during training.",
+    "limitation": "Transfer depends on model size and the tasks used for training. A new instruction alone cannot guarantee a correct answer.",
+    "diagram": [
+      "Translate  |  Summarise",
+      "Train on varied instructions",
+      "Unseen task: classify sentiment",
+      "“Loved it” → positive"
+    ]
+  },
+  {
+    "id": "cot",
+    "label": "Chain of thought",
+    "year": 2022,
+    "topic": "Reasoning",
+    "title": "Chain-of-thought prompting",
+    "kind": "Research paper",
+    "citation": "Wei et al. · Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "idea": "Include examples with intermediate steps in a prompt. A model can use the same format to break a new problem into smaller calculations.",
+    "limitation": "A plausible explanation can contain arithmetic mistakes. Check each result separately.",
+    "diagram": [
+      "3 boxes of 4 pens, 2 lost",
+      "3 × 4 = 12",
+      "12 − 2 = 10",
+      "10 pens remain"
+    ]
+  },
+  {
+    "id": "rlhf",
+    "label": "InstructGPT",
+    "year": 2022,
+    "topic": "LLMs",
+    "title": "InstructGPT · Reinforcement learning from human feedback (RLHF)",
+    "kind": "Research paper",
+    "citation": "Ouyang et al. · Training language models to follow instructions with human feedback",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "idea": "Start with human demonstrations. Ask reviewers to rank candidate replies, train a reward model on those preferences, then optimise the language model against that reward.",
+    "limitation": "Reviewers may prefer a convincing but incorrect answer. The reward model can learn that preference.",
+    "diagram": [
+      "Human demonstrations",
+      "Rank candidate answers",
+      "Learn a reward model",
+      "Optimise the policy with PPO"
+    ]
+  },
+  {
+    "id": "gpt4",
+    "label": "GPT-4",
+    "year": 2023,
+    "topic": "LLMs",
+    "title": "GPT-4 · Multimodal input",
+    "kind": "Technical report",
+    "citation": "OpenAI · GPT-4 Technical Report",
+    "url": "https://arxiv.org/abs/2303.08774",
+    "idea": "GPT-4 accepts images and text together. A question can refer to a detail in an image, such as the price printed beside a dish on a menu.",
+    "limitation": "The model can misread small print. The report also omits training and architecture details needed for a full reproduction.",
+    "diagram": [
+      "Menu photo  |  Price question",
+      "GPT-4",
+      "Text answer: dosa costs £6"
+    ]
+  },
+  {
+    "id": "o1",
+    "label": "OpenAI o1",
+    "year": 2024,
+    "topic": "Reasoning",
+    "title": "OpenAI o1 · Reasoning at inference time",
+    "kind": "Model release",
+    "citation": "OpenAI · Learning to Reason with LLMs",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/",
+    "idea": "OpenAI trained o1 with reinforcement learning to spend more computation on a problem before answering. The release describes improvements from both longer training and more time at inference.",
+    "limitation": "Extra computation increases latency. A harder problem may still produce a wrong answer.",
+    "diagram": [
+      "Problem",
+      "Allocate reasoning time",
+      "Check potential solutions",
+      "Final answer"
+    ]
+  },
+  {
+    "id": "r1",
+    "label": "DeepSeek-R1",
+    "year": 2025,
+    "topic": "Reasoning",
+    "title": "DeepSeek-R1 · Training reasoning models",
+    "kind": "Technical report",
+    "citation": "DeepSeek-AI · DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2501.12948",
+    "idea": "R1-Zero explored reinforcement learning without an initial supervised fine-tuning stage. For R1, the team added worked examples before reinforcement learning and used further supervised and reinforcement learning stages.",
+    "limitation": "Rewarding a correct result is easier for a maths problem or a program with tests than for an open-ended judgement.",
+    "diagram": [
+      "R1: worked examples",
+      "Reasoning-focused RL",
+      "Select examples and fine-tune",
+      "Final reinforcement learning"
+    ]
+  },
+  {
+    "id": "jev",
+    "label": "Jev",
+    "year": 2026,
+    "topic": "Decision Models",
+    "title": "Jev · System One models",
+    "kind": "Model release",
+    "citation": "Almeida, TypeSafe AI · Introducing System One Models & Jev",
+    "url": "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+    "idea": "Give Jev the available evidence and a question with a defined answer type. For example, a review saying “They fixed my leaking tap” supports a positive match for tap repair. TypeSafe calls its training approach Reinforcement Learning for Calibrated Decisions (RLCD).",
+    "limitation": "A valid output can still be wrong. “They quoted for a repair” mentions the same job without confirming the work was done.",
+    "diagram": [
+      "“They fixed my leaking tap.”",
+      "Was a tap repaired?",
+      "Allowed answers: yes or no",
+      "Illustrative answer: yes"
+    ]
+  },
+  {
+    "id": "jev-study",
+    "label": "Jev benchmark",
+    "year": 2026,
+    "topic": "Decision Models",
+    "title": "Benchmarking Jev against general-purpose LLMs",
+    "kind": "Research paper",
+    "citation": "Li et al. · Specialized Decision Models vs. General-Purpose LLMs: Benchmarking Jev Across Knowledge, Reasoning, and Multilingual Tasks",
+    "url": "https://arxiv.org/abs/2610.11978",
+    "idea": "The authors compared Jev with 19 language models on 13 multiple-choice benchmarks. Jev was competitive on knowledge questions but struggled more with calculations that required several steps.",
+    "limitation": "Multiple-choice results do not establish how well probabilities are calibrated for a specific task such as matching jobs to reviews.",
+    "diagram": [
+      "13 multiple-choice benchmarks",
+      "Jev  |  19 LLMs",
+      "Compare accuracy by task",
+      "Knowledge  |  Calculation"
+    ]
+  },
+  {
+    "id": "t-decision",
+    "label": "T-Decision-1",
+    "year": 2026,
+    "topic": "Decision Models",
+    "title": "T-Decision-1 · Open decision models",
+    "kind": "Model release",
+    "citation": "T-Tech · T-Decision-1: Open models for decisions in Russian and English",
+    "url": "https://huggingface.co/blog/t-tech/t-decision-1",
+    "idea": "Ask several questions about the same passage. This family supports choices, yes or no probabilities and scores against a rubric. A single review can provide evidence about both an estimate and a completed job.",
+    "limitation": "The release focuses on Russian and English. Evaluate other languages and domain-specific labels before relying on the scores.",
+    "diagram": [
+      "“They quoted but never came.”",
+      "Estimate given?  |  Job done?",
+      "Yes  |  No"
+    ]
   }
 ]

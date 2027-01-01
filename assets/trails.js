@@ -66,7 +66,7 @@ function filterPapers() {
     };
     el('track').append(button);
   }
-  el('count').textContent = count ? count + (count === 1 ? ' paper' : ' papers') : 'No papers found';
+  el('count').textContent = count ? count + (count === 1 ? ' entry' : ' entries') : 'No entries found';
 }
 search.oninput = filterPapers;
 function choices(selector, select) {
@@ -92,7 +92,7 @@ for (const button of root.querySelectorAll('[data-node]')) {
     const title = document.createElement('h2');
     title.id = 'trail-title';
     title.textContent = row.querySelector('time').textContent + ' · ' + row.querySelector('h2').textContent;
-    el('trail-detail').replaceChildren(title, row.querySelector('.post-content').cloneNode(true));
+    el('trail-detail').replaceChildren(title, row.querySelector('.trail-kind').cloneNode(true), row.querySelector('.post-content').cloneNode(true));
     modal.showModal();
   };
 }

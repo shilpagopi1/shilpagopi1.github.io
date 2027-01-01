@@ -75,3 +75,17 @@
 .trail-fork small { display:block; color:var(--secondary); font-size:.75rem; }
 .trail-fork > div { min-width:0; }
 .trail-fork button { max-width:100%; overflow-wrap:anywhere; }
+.trails #topics { flex-wrap:wrap; row-gap:0; }
+.trail-kind { color:var(--secondary); font-size:.8rem; white-space:nowrap; }
+.trail-inputs { display:grid; grid-template-columns:1fr 1fr; }
+.trail-forest .trail-inputs button+button { margin:auto; }
+.trail-forest .trail-inputs button+button:before { content:none; }
+.trail-inputs button:after { content:""; position:absolute; top:100%; left:50%; height:1rem; border-left:1px solid var(--reading-link); }
+.trail-bridge { display:block; position:relative; padding-top:1.9rem; margin-top:1rem; }
+.trail-bridge:before { content:"↓"; position:absolute; top:0; left:25%; width:50%; border-top:1px solid; color:var(--reading-link); }
+@media(max-width:600px) {
+  .trails summary { display:grid; grid-template-columns:1fr auto; gap:.2rem; }
+  .trails summary:after { grid-area:1 / 2; }
+  .trails #topics button { padding:.35rem; font-size:.9rem; }
+}
+.trails dialog .trail-kind { display:block; margin:0 1.25rem 1rem; }

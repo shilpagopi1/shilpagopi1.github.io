@@ -9,3 +9,18 @@
 - title: How do we use context?
   path: [rnn, lstm, seq2seq, attention, transformer]
   branches: [bert, gpt, t5]
+  follow: {gpt: gpt4}
+- title: How do we adapt a model?
+  path: [gpt3]
+  branches: [rag, lora, flan]
+  follow: {flan: rlhf}
+  note: "RAG supplies evidence at query time. LoRA changes a small set of parameters. Instruction tuning and human feedback shape how a model responds."
+- title: How do models tackle harder problems?
+  path: [cot, o1, r1]
+  note: "A prompt can demonstrate intermediate steps. The o1 and R1 releases explore training models to reason for longer."
+- title: How do decision models choose?
+  inputs: [bert, flan]
+  bridge: Generalist decision models
+  branches: [jev, t-decision]
+  follow: {jev: jev-study}
+  note: "Combine the idea of classification with a task described in words. The question defines the choices. The model estimates which choice the evidence supports."

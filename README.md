@@ -54,7 +54,7 @@ The site will be available at https://shilpagopi1.github.io/ after deployment. T
 
 Open `/paper-trails/` with the Hugo server running. The timeline works without JavaScript. Search, diagrams and the concept map use `assets/trails.js`.
 
-1. Copy a record in `data/trails.json`. Give it a unique lowercase slug in `id`, a short map label, a numeric year, a topic and a primary paper URL. Use the earliest public version for the year. Include the key idea and a limitation. Hugo sorts the timeline and creates topic filters automatically.
+1. Copy a record in `data/trails.json`. Give it a unique lowercase slug in `id`, a short map label, a numeric year, a topic and a primary paper URL. Use the earliest public version for the year. Include the key idea and a limitation. Set `kind` to `Technical report` or `Model release` when appropriate. The default is `Research paper`. Hugo sorts the timeline and creates topic filters automatically.
 2. Each string in `diagram` is a row. Use two spaces on each side of a vertical bar to split a row into columns. Keep labels short. The empty array is reserved for the Bag of Words chart.
-3. Add the ID to `data/trailmap.yaml`. A path is a sequence of nodes. Optional branches fan out from its last node. Use `follow` to add a successor below a branch. Optional architecture labels appear under the method name.
+3. Add the ID to `data/trailmap.yaml`. A path is a sequence of nodes. Optional branches fan out from its last node. Use `follow` to add a successor below a branch. For a converging path, set two `inputs` and a `bridge` label before the branches. Optional architecture labels appear under the method name.
 4. Run `hugo --minify` and check both views. The template is `layouts/paper-trails/single.html`. Page-specific styling lives in `assets/css/extended/trails.css`.

@@ -1,9 +1,23 @@
 {{ define "trail-node" }}
-  {{ $p := index (where site.Data.trails "id" .) 0 }}
+  {{ $p := index site.Data.concepts . }}
   {{ if not $p }}{{ errorf "Unknown Paper Trails node %s" . }}{{ end }}
   <button type="button" data-node="{{ . }}" aria-label="{{ $p.label }}">{{ $p.label }}{{ with $p.architecture }}<small>{{ . }}</small>{{ end }}</button>
 {{ end }}
+{{ define "trail-explanation" }}
+  <div class="trail-grid">
+    <div><p>{{ .idea | markdownify }}</p><p><strong>Limitation</strong> · {{ .limitation | markdownify }}</p></div>
+    <div data-diagram="{{ .diagram | jsonify }}"></div>
+  </div>
+{{ end }}
+{{ define "trail-source" }}
+  {{ $kind := default "Research paper" .kind }}
+  {{ $action := index (dict "Research paper" "Read paper" "Technical report" "Read report" "Model release" "View release") $kind }}
+  {{ if not $action }}{{ errorf "Invalid source kind for %s" .id }}{{ end }}
+  <p class="trail-ref"><strong>{{ .year }} · {{ $kind }}</strong><br>{{ .citation }} <a href="{{ .url }}" target="_blank" rel="noopener">{{ $action }} ↗</a></p>
+{{ end }}
 {{ define "main" }}
+{{ $topics := slice }}
+{{ range site.Data.concepts }}{{ $topics = union $topics .topics }}{{ end }}
 <article class="trails">
   <header class="post-header">
     <div><h1 class="post-title">{{ .Title }}</h1>{{ .Content }}</div>
@@ -14,7 +28,7 @@
     <button aria-pressed="false" data-view="concepts">Concept map</button>
   </div>
   <section id="concepts" hidden>
-    <p>Select a node to explore its source. Arrows connect related ideas and do not imply direct architectural ancestry.</p>
+    <p>Select a concept to see its explanation and sources. Arrows connect related ideas and do not imply direct architectural ancestry.</p>
     <div class="trail-forest">
     {{ range site.Data.trailmap }}
       <section>
@@ -38,34 +52,51 @@
       </section>
     {{ end }}
     </div>
+    {{ range $key, $concept := site.Data.concepts }}
+      {{ $refs := where site.Data.trails "concepts" "intersect" (slice $key) }}
+      {{ if not $refs }}{{ errorf "No sources for %s" $key }}{{ end }}
+      <div hidden id="concept-{{ $key }}">
+        <h2>{{ $concept.label }}</h2>
+        <div class="post-content">
+          {{ template "trail-explanation" $concept }}
+          <h3>Sources ({{ len $refs }})</h3>
+          {{ range sort $refs "year" }}{{ template "trail-source" . }}{{ end }}
+        </div>
+      </div>
+    {{ end }}
     <dialog aria-labelledby="trail-title"><form method="dialog"><button>Close ×</button></form><div id="trail-detail"></div></dialog>
   </section>
   <section id="timeline">
     <div class="trail-controls" hidden>
       <div id="topics">
-        <button aria-pressed="true">NLP</button>
-        {{ range uniq (apply site.Data.trails "index" "." "topic") }}
+        <button aria-pressed="true">All</button>
+        {{ range sort $topics }}
           <button aria-pressed="false">{{ . }}</button>
         {{ end }}
       </div>
       <div class="trail-tools"><span id="count" aria-live="polite"></span><div id="track"></div>
+        <select id="trail-concept" aria-label="Filter by concept"></select>
         <input type="search" aria-label="Search entries" placeholder="Search entries…">
       </div>
     </div>
     {{ range sort site.Data.trails "year" }}
       {{ $kind := default "Research paper" .kind }}
-      {{ $action := index (dict "Research paper" "Read paper" "Technical report" "Read report" "Model release" "View release") $kind }}
-      {{ if not $action }}{{ errorf "Invalid source kind for %s" .id }}{{ end }}
-      <div class="trail-row" data-topic="{{ .topic }}" id="{{ .id }}">
+      {{ $labels := slice }}
+      {{ $members := slice }}
+      {{ range .concepts }}
+        {{ $concept := index site.Data.concepts . }}
+        {{ if not $concept }}{{ errorf "Unknown concept %s" . }}{{ end }}
+        {{ $members = union $members $concept.topics }}
+        {{ $labels = $labels | append $concept.label }}
+      {{ end }}
+      {{ $primary := index site.Data.concepts (index .concepts 0) }}
+      <div class="trail-row" data-topics="{{ $members | jsonify }}" data-labels="{{ $labels | jsonify }}" id="{{ .id }}">
         <time>{{ .year }}</time>
         <details {{ if eq .id "bow" }}open{{ end }}>
           <summary class="entry-header"><h2>{{ .title }}</h2><span class="trail-kind">{{ $kind }}</span></summary>
           <div class="post-content">
-            <div class="trail-grid">
-              <div><p>{{ .idea | markdownify }}</p><p><strong>Limitation</strong> · {{ .limitation | markdownify }}</p></div>
-              <div data-diagram="{{ .diagram | jsonify }}"></div>
-            </div>
-            <p class="trail-ref">{{ .citation }} <a href="{{ .url }}" target="_blank" rel="noopener">{{ $action }} ↗</a></p>
+            {{ template "trail-explanation" $primary }}
+            {{ template "trail-source" . }}
           </div>
         </details>
       </div>

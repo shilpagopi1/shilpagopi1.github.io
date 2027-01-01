@@ -24,3 +24,19 @@
   branches: [jev, t-decision]
   follow: {jev: jev-study}
   note: "Combine the idea of classification with a task described in words. The question defines the choices. The model estimates which choice the evidence supports."
+- title: Where does extra inference compute go?
+  path: [inference]
+  branches: [o1, loops]
+  note: "An inference budget can fund more reasoning tokens or more passes through a shared block. Open Test-time compute to compare the sources."
+- title: What can a model reuse?
+  path: [transformer]
+  branches: [universal, lora]
+  follow: {universal: loops, lora: task-vectors}
+  note: "Recurrence reuses a block during inference. Adaptation reuses a trained checkpoint and changes its weights."
+- title: What can we predict in embedding space?
+  inputs: [lcm, ijepa]
+  bridge: Representations of language and images
+  note: "Large Concept Models predict the next sentence vector. I-JEPA predicts the features of hidden image regions."
+- title: How can a robot anticipate an action?
+  path: [ijepa, vjepa, vjepa2]
+  note: "Moving from images to video adds motion. Action conditioning lets a planner compare possible futures."

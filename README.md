@@ -52,9 +52,9 @@ The site will be available at https://shilpagopi1.github.io/ after deployment. T
 
 ## Paper Trails
 
-Open `/paper-trails/` with the Hugo server running. The timeline works without JavaScript. Search, diagrams and the concept map use `assets/trails.js`.
+Open `/paper-trails/` with the Hugo server running. The timeline works without JavaScript. Filters, diagrams and the concept map use `assets/trails.js`.
 
-1. Copy a record in `data/trails.json`. Give it a unique lowercase slug in `id`, a short map label, a numeric year, a topic and a primary paper URL. Use the earliest public version for the year. Include the key idea and a limitation. Set `kind` to `Technical report` or `Model release` when appropriate. The default is `Research paper`. Hugo sorts the timeline and creates topic filters automatically.
-2. Each string in `diagram` is a row. Use two spaces on each side of a vertical bar to split a row into columns. Keep labels short. The empty array is reserved for the Bag of Words chart.
-3. Add the ID to `data/trailmap.yaml`. A path is a sequence of nodes. Optional branches fan out from its last node. Use `follow` to add a successor below a branch. For a converging path, set two `inputs` and a `bridge` label before the branches. Optional architecture labels appear under the method name.
-4. Run `hugo --minify` and check both views. The template is `layouts/paper-trails/single.html`. Page-specific styling lives in `assets/css/extended/trails.css`.
+1. Add a concept to `data/concepts.json` under a unique lowercase slug. Include a unique label, topics, idea, limitation and diagram. Each diagram string is a row. Separate columns with two spaces on either side of a vertical bar. Reserve the empty array for Bag of Words.
+2. Add each publication once to `data/trails.json`. Use a unique ID, earliest public year, title, citation, primary URL and a nonempty list of concept slugs. The first concept supplies the timeline explanation. All linked concepts list the publication and contribute their topics to the timeline. Use `Technical report` or `Model release` for the optional kind. The default is `Research paper`.
+3. Connect concepts in `data/trailmap.yaml`. Use a path for a sequence of concepts, branches for alternatives and follow for successors. Two inputs can meet at a bridge label. Reuse a concept in several paths without copying its data.
+4. Run `hugo --minify` and check both views. For example, filter Reasoning by Test-time compute and compare its entries with the sources in the corresponding map dialog. The template is `layouts/paper-trails/single.html` and page styling lives in `assets/css/extended/trails.css`.

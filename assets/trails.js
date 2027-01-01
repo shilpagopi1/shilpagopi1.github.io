@@ -36,7 +36,25 @@ function diagram(rows){
 const root = document.querySelector('.trails');
 const rows = [...root.querySelectorAll('.trail-row')];
 const search = root.querySelector('input');
-let topic = 'NLP';
+let topic = 'All';
+const concept = el('trail-concept');
+const catalog = rows.map(row => ({
+  row, topics: JSON.parse(row.dataset.topics), labels: JSON.parse(row.dataset.labels)
+}));
+function setTopic(next) {
+  topic = next;
+  const labels = new Set();
+  for (const item of catalog) {
+    if (topic === 'All' || item.topics.includes(topic)) {
+      item.labels.forEach(label => labels.add(label));
+    }
+  }
+  concept.replaceChildren(new Option('All concepts', ''));
+  for (const label of [...labels].sort()) concept.add(new Option(label, label));
+  search.value = '';
+  filterPapers();
+}
+concept.onchange = filterPapers;
 
 for (const box of root.querySelectorAll('[data-diagram]')) {
   box.innerHTML = diagram(JSON.parse(box.dataset.diagram));
@@ -47,9 +65,10 @@ function filterPapers() {
   const decades = new Set();
   let count = 0;
   el('track').replaceChildren();
-  for (const row of rows) {
-    row.hidden = (topic !== 'NLP' && topic !== row.dataset.topic) ||
-      !(row.textContent + row.dataset.topic).toLowerCase().includes(term);
+  for (const {row, topics, labels} of catalog) {
+    row.hidden = (topic !== 'All' && !topics.includes(topic)) ||
+      (concept.value && !labels.includes(concept.value)) ||
+      ![row.textContent, ...topics, ...labels].join(' ').toLowerCase().includes(term);
     if (row.hidden) continue;
     const details = row.querySelector('details');
     details.open = count++ === 0;
@@ -77,9 +96,7 @@ function choices(selector, select) {
   };
 }
 choices('#topics button', button => {
-  topic = button.textContent;
-  search.value = '';
-  filterPapers();
+  setTopic(button.textContent);
 });
 choices('[data-view]', button => {
   el('concepts').hidden = button.dataset.view !== 'concepts';
@@ -88,15 +105,13 @@ choices('[data-view]', button => {
 const modal = root.querySelector('dialog');
 for (const button of root.querySelectorAll('[data-node]')) {
   button.onclick = () => {
-    const row = el(button.dataset.node);
-    const title = document.createElement('h2');
-    title.id = 'trail-title';
-    title.textContent = row.querySelector('time').textContent + ' · ' + row.querySelector('h2').textContent;
-    el('trail-detail').replaceChildren(title, row.querySelector('.trail-kind').cloneNode(true), row.querySelector('.post-content').cloneNode(true));
+    const content = el('concept-' + button.dataset.node).cloneNode(true);
+    content.querySelector('h2').id = 'trail-title';
+    el('trail-detail').replaceChildren(...content.children);
     modal.showModal();
   };
 }
-filterPapers();
+setTopic('All');
 root.querySelector('.trail-switch').hidden = false;
 root.querySelector('.trail-controls').hidden = false;
 })();

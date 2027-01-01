@@ -89,3 +89,12 @@
   .trails #topics button { padding:.35rem; font-size:.9rem; }
 }
 .trails dialog .trail-kind { display:block; margin:0 1.25rem 1rem; }
+.trails #trail-concept { font:inherit; color:var(--primary); background:var(--theme); border:1px solid var(--tertiary); border-radius:2rem; padding:.45rem .8rem; width:min(13rem,45%); margin-left:auto; }
+.trails .trail-tools input { margin-left:0; width:min(12rem,48%); }
+.trails #track button { padding:.35rem; }
+.trails dialog h3 { margin:1rem 0 .5rem; }
+.trails dialog .trail-ref { margin:.5rem 0 1rem; padding-top:.7rem; }
+@media(max-width:900px) {
+  .trails #count { width:100%; }
+  .trails #trail-concept { margin-left:0; }
+}

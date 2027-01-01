@@ -5,4 +5,4 @@ summary: Explore the evolution of AI through papers, technical reports and model
 math: true
 ---
 
-Trace the evolution of AI, from counting words to reasoning and predicting actions.
+Explore AI research by date or follow the connections between ideas.

@@ -36,25 +36,27 @@ function diagram(rows){
 const root = document.querySelector('.trails');
 const rows = [...root.querySelectorAll('.trail-row')];
 const search = root.querySelector('input');
-let topic = 'All';
-const concept = el('trail-concept');
+let domain = 'All';
+const theme = el('theme-filter');
+const jump = el('track');
 const catalog = rows.map(row => ({
-  row, topics: JSON.parse(row.dataset.topics), labels: JSON.parse(row.dataset.labels)
+  row,
+  domains: JSON.parse(row.dataset.domains),
+  themes: JSON.parse(row.dataset.themes),
+  primary: row.dataset.primary,
+  text: [row.textContent, ...JSON.parse(row.dataset.labels)].join(' ').toLowerCase()
 }));
-function setTopic(next) {
-  topic = next;
-  const labels = new Set();
-  for (const item of catalog) {
-    if (topic === 'All' || item.topics.includes(topic)) {
-      item.labels.forEach(label => labels.add(label));
-    }
-  }
-  concept.replaceChildren(new Option('All concepts', ''));
-  for (const label of [...labels].sort()) concept.add(new Option(label, label));
-  search.value = '';
+const inDomain = item => domain === 'All' || item.domains.includes(domain);
+function setDomain(next) {
+  domain = next;
+  const available = new Set(catalog.filter(inDomain).flatMap(item => item.themes));
+  const previous = theme.value;
+  theme.replaceChildren(new Option('All themes', ''));
+  for (const value of [...available].sort()) theme.add(new Option(value, value));
+  if (available.has(previous)) theme.value = previous;
   filterPapers();
 }
-concept.onchange = filterPapers;
+theme.onchange = filterPapers;
 
 for (const box of root.querySelectorAll('[data-diagram]')) {
   box.innerHTML = diagram(JSON.parse(box.dataset.diagram));
@@ -62,31 +64,53 @@ for (const box of root.querySelectorAll('[data-diagram]')) {
 
 function filterPapers() {
   const term = search.value.trim().toLowerCase();
+  const active = Boolean(domain !== 'All' || theme.value || term);
+  const matches = new Set();
   const decades = new Set();
   let count = 0;
-  el('track').replaceChildren();
-  for (const {row, topics, labels} of catalog) {
-    row.hidden = (topic !== 'All' && !topics.includes(topic)) ||
-      (concept.value && !labels.includes(concept.value)) ||
-      ![row.textContent, ...topics, ...labels].join(' ').toLowerCase().includes(term);
+  jump.replaceChildren(new Option('Jump to decade', ''));
+  for (const item of catalog) {
+    const {row, themes, primary, text} = item;
+    row.hidden = !inDomain(item) || (theme.value && !themes.includes(theme.value)) ||
+      !text.includes(term);
     if (row.hidden) continue;
-    const details = row.querySelector('details');
-    details.open = count++ === 0;
-    const year = Number(row.querySelector('time').textContent);
-    const decade = Math.floor(year / 10) * 10;
-    if (decades.has(decade)) continue;
+    matches.add(primary);
+    row.querySelector('details').open = count++ === 0;
+    const decade = Math.floor(Number(row.querySelector('time').textContent) / 10) * 10;
+    if (!decades.has(decade)) jump.add(new Option(decade + 's', row.id));
     decades.add(decade);
-    const button = document.createElement('button');
-    button.textContent = decade + 's';
-    button.onclick = () => {
-      details.open = true;
-      row.querySelector('summary').focus({preventScroll:true});
-      row.scrollIntoView();
-    };
-    el('track').append(button);
   }
-  el('count').textContent = count ? count + (count === 1 ? ' entry' : ' entries') : 'No entries found';
+  for (const group of root.querySelectorAll('.trail-forest section')) {
+    let visible = false;
+    for (const node of group.querySelectorAll('[data-node]')) {
+      const hit = matches.has(node.dataset.node);
+      node.classList.toggle('matched', active && hit);
+      visible ||= hit;
+    }
+    group.hidden = !visible;
+  }
+  el('clear-filters').hidden = !active;
+  el('count').textContent = count ? count + (count === 1 ? ' source' : ' sources') : 'No results';
+  updateView();
 }
+function updateView() {
+  jump.hidden = el('timeline').hidden || jump.options.length < 3;
+  el('concepts').querySelector('p').hidden = root.querySelector('.trail-row:not([hidden])') === null;
+}
+jump.onchange = () => {
+  if (!jump.value) return;
+  const row = el(jump.value);
+  row.querySelector('details').open = true;
+  row.querySelector('summary').focus({preventScroll:true});
+  row.scrollIntoView();
+  jump.value = '';
+};
+el('clear-filters').onclick = () => {
+  theme.value = '';
+  search.value = '';
+  el('domains').querySelector('button').click();
+  search.focus();
+};
 search.oninput = filterPapers;
 function choices(selector, select) {
   const buttons = root.querySelectorAll(selector);
@@ -95,12 +119,13 @@ function choices(selector, select) {
     select(button);
   };
 }
-choices('#topics button', button => {
-  setTopic(button.textContent);
+choices('#domains button', button => {
+  setDomain(button.textContent);
 });
 choices('[data-view]', button => {
   el('concepts').hidden = button.dataset.view !== 'concepts';
   el('timeline').hidden = !el('concepts').hidden;
+  updateView();
 });
 const modal = root.querySelector('dialog');
 for (const button of root.querySelectorAll('[data-node]')) {
@@ -111,7 +136,6 @@ for (const button of root.querySelectorAll('[data-node]')) {
     modal.showModal();
   };
 }
-setTopic('All');
-root.querySelector('.trail-switch').hidden = false;
+setDomain('All');
 root.querySelector('.trail-controls').hidden = false;
 })();

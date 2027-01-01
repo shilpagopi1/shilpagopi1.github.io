@@ -4,9 +4,12 @@
     "idea": "Represent a document by counting each word. In “the cat chased the dog”, the word “the” appears twice. Each count becomes one coordinate in a vector.",
     "limitation": "Swap the cat and dog. The meaning changes, but the counts stay identical. Harris’s paper is a historical reference for the phrase “bag of words”.",
     "diagram": [],
-    "topics": [
-      "Retrieval",
-      "NLP"
+    "domains": [
+      "Language",
+      "Retrieval"
+    ],
+    "themes": [
+      "Representations"
     ]
   },
   "idf": {
@@ -19,9 +22,12 @@
       "ln(100/90)  |  ln(100/5)",
       "0.11  |  3.00"
     ],
-    "topics": [
-      "Retrieval",
-      "NLP"
+    "domains": [
+      "Language",
+      "Retrieval"
+    ],
+    "themes": [
+      "Representations"
     ]
   },
   "tfidf": {
@@ -33,9 +39,12 @@
       "4 × 0.11  |  2 × 3.00",
       "0.44  |  6.00"
     ],
-    "topics": [
-      "Retrieval",
-      "NLP"
+    "domains": [
+      "Language",
+      "Retrieval"
+    ],
+    "themes": [
+      "Representations"
     ]
   },
   "rnn": {
@@ -47,9 +56,11 @@
       "h₁   →   h₂   →   h₃",
       "next word prediction"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "lstm": {
@@ -61,9 +72,11 @@
       "memory cell",
       "output gate"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "nnlm": {
@@ -76,9 +89,13 @@
       "hidden layer",
       "P(next word)"
     ],
-    "topics": [
-      "Word embeddings",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations",
+      "Pretraining"
     ]
   },
   "deep": {
@@ -91,9 +108,12 @@
       "hidden features for Paris",
       "location  |  proper noun"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
     ]
   },
   "word2vec": {
@@ -106,9 +126,11 @@
       "average  |  centre vector",
       "drink  |  cats, milk"
     ],
-    "topics": [
-      "Word embeddings",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Representations"
     ]
   },
   "glove": {
@@ -121,9 +143,11 @@
       "weighted log-count fit",
       "word vectors"
     ],
-    "topics": [
-      "Word embeddings",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Representations"
     ]
   },
   "cnn": {
@@ -136,9 +160,11 @@
       "0.2  |  0.9",
       "max = 0.9"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "seq2seq": {
@@ -151,9 +177,11 @@
       "fixed state",
       "LSTM decoder → bonjour"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "attention": {
@@ -166,9 +194,11 @@
       "weighted context",
       "chat"
     ],
-    "topics": [
-      "Neural networks",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "transformer": {
@@ -181,9 +211,11 @@
       "decoder + cross-attention",
       "“bonjour”"
     ],
-    "topics": [
-      "Transformers",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture"
     ]
   },
   "gpt": {
@@ -196,9 +228,16 @@
       "the cat sleeps"
     ],
     "architecture": "Decoder only",
-    "topics": [
-      "Transformers",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Pretraining"
+    ],
+    "aliases": [
+      "LLMs",
+      "large language models"
     ]
   },
   "bert": {
@@ -211,9 +250,14 @@
       "bank"
     ],
     "architecture": "Encoder only",
-    "topics": [
-      "Transformers",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations",
+      "Pretraining",
+      "Fine-tuning"
     ]
   },
   "universal": {
@@ -226,10 +270,12 @@
       "Shared block · pass 2",
       "Refined representations"
     ],
-    "topics": [
-      "Transformers",
-      "Alternative Architectures",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Efficiency"
     ]
   },
   "t5": {
@@ -243,9 +289,16 @@
       "positive"
     ],
     "architecture": "Encoder-decoder",
-    "topics": [
-      "Transformers",
-      "NLP"
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
+      "Pretraining"
+    ],
+    "aliases": [
+      "LLMs",
+      "large language models"
     ]
   },
   "rag": {
@@ -258,10 +311,17 @@
       "Sunday hours: 9 am to 4 pm",
       "It closes at 4 pm on Sunday."
     ],
-    "topics": [
-      "Retrieval",
+    "domains": [
+      "Language",
+      "Retrieval"
+    ],
+    "themes": [
+      "Architecture",
+      "Inference"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "gpt3": {
@@ -274,9 +334,16 @@
       "“Loved it” → ?",
       "positive"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Pretraining",
+      "Inference"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "lora": {
@@ -289,10 +356,16 @@
       "Wx  |  B(Ax)",
       "Add both results"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Fine-tuning",
+      "Efficiency"
+    ],
+    "aliases": [
       "LLMs",
-      "Model Adaptation",
-      "NLP"
+      "large language models"
     ]
   },
   "flan": {
@@ -305,10 +378,16 @@
       "Unseen task: classify sentiment",
       "“Loved it” → positive"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Fine-tuning",
+      "Alignment"
+    ],
+    "aliases": [
       "LLMs",
-      "Model Adaptation",
-      "NLP"
+      "large language models"
     ]
   },
   "cot": {
@@ -321,9 +400,16 @@
       "12 − 2 = 10",
       "10 pens remain"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
       "Reasoning",
-      "NLP"
+      "Inference"
+    ],
+    "aliases": [
+      "LLMs",
+      "large language models"
     ]
   },
   "rlhf": {
@@ -336,10 +422,17 @@
       "Learn a reward model",
       "Optimise the policy with PPO"
     ],
-    "topics": [
+    "domains": [
+      "Language",
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Fine-tuning",
+      "Alignment"
+    ],
+    "aliases": [
       "LLMs",
-      "Model Adaptation",
-      "NLP"
+      "large language models"
     ]
   },
   "task-vectors": {
@@ -352,10 +445,15 @@
       "ΔA = A − W  |  ΔB = B − W",
       "W + ΔA + ΔB"
     ],
-    "topics": [
-      "Model Adaptation",
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Fine-tuning"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "gpt4": {
@@ -367,9 +465,17 @@
       "GPT-4",
       "Text answer: dosa costs £6"
     ],
-    "topics": [
+    "domains": [
+      "Language",
+      "Vision",
+      "Multimodal"
+    ],
+    "themes": [
+      "Evaluation"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "ijepa": {
@@ -382,8 +488,12 @@
       "Predicted features  |  Target features",
       "Compare vectors"
     ],
-    "topics": [
-      "World Models"
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Representations",
+      "Pretraining"
     ]
   },
   "o1": {
@@ -396,10 +506,17 @@
       "Check potential solutions",
       "Final answer"
     ],
-    "topics": [
+    "domains": [
+      "Language",
+      "Reinforcement Learning"
+    ],
+    "themes": [
       "Reasoning",
+      "Inference"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "vjepa": {
@@ -412,8 +529,13 @@
       "Encode visible regions",
       "Predict hidden features"
     ],
-    "topics": [
+    "domains": [
+      "Vision",
       "World Models"
+    ],
+    "themes": [
+      "Representations",
+      "Pretraining"
     ]
   },
   "inference": {
@@ -426,9 +548,16 @@
       "Check the candidates",
       "Select an answer"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
       "Reasoning",
-      "NLP"
+      "Inference"
+    ],
+    "aliases": [
+      "LLMs",
+      "large language models"
     ]
   },
   "lcm": {
@@ -441,11 +570,13 @@
       "Predict the next vector",
       "Example: “We went inside.”"
     ],
-    "topics": [
-      "Alternative Architectures",
-      "LLMs",
-      "Word embeddings",
-      "NLP"
+    "domains": [
+      "Language",
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
     ]
   },
   "r1": {
@@ -458,10 +589,17 @@
       "Select examples and fine-tune",
       "Final reinforcement learning"
     ],
-    "topics": [
-      "Reasoning",
+    "domains": [
+      "Language",
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Fine-tuning",
+      "Reasoning"
+    ],
+    "aliases": [
       "LLMs",
-      "NLP"
+      "large language models"
     ]
   },
   "loops": {
@@ -474,11 +612,18 @@
       "Repeat on the updated state",
       "Decode an answer"
     ],
-    "topics": [
+    "domains": [
+      "Language"
+    ],
+    "themes": [
+      "Architecture",
       "Reasoning",
-      "Transformers",
-      "Alternative Architectures",
-      "NLP"
+      "Inference",
+      "Efficiency"
+    ],
+    "aliases": [
+      "LLMs",
+      "large language models"
     ]
   },
   "vjepa2": {
@@ -491,8 +636,13 @@
       "Predict two future states",
       "Choose the closer match"
     ],
-    "topics": [
+    "domains": [
+      "Vision",
       "World Models"
+    ],
+    "themes": [
+      "Representations",
+      "Pretraining"
     ]
   },
   "jev": {
@@ -505,9 +655,13 @@
       "Allowed answers: yes or no",
       "Illustrative answer: yes"
     ],
-    "topics": [
-      "Decision Models",
-      "NLP"
+    "domains": [
+      "Language",
+      "Decision Making"
+    ],
+    "themes": [
+      "Inference",
+      "Efficiency"
     ]
   },
   "jev-study": {
@@ -520,9 +674,13 @@
       "Compare accuracy by task",
       "Knowledge  |  Calculation"
     ],
-    "topics": [
-      "Decision Models",
-      "NLP"
+    "domains": [
+      "Language",
+      "Decision Making"
+    ],
+    "themes": [
+      "Reasoning",
+      "Evaluation"
     ]
   },
   "t-decision": {
@@ -534,9 +692,13 @@
       "Estimate given?  |  Job done?",
       "Yes  |  No"
     ],
-    "topics": [
-      "Decision Models",
-      "NLP"
+    "domains": [
+      "Language",
+      "Decision Making"
+    ],
+    "themes": [
+      "Inference",
+      "Efficiency"
     ]
   }
 }

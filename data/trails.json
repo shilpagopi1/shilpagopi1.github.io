@@ -10,6 +10,28 @@
     ]
   },
   {
+    "id": "bellman",
+    "year": 1954,
+    "title": "Bellman · Dynamic programming",
+    "citation": "Richard Bellman · The Theory of Dynamic Programming",
+    "url": "https://doi.org/10.1090/S0002-9904-1954-09848-8",
+    "kind": "Research paper",
+    "concepts": [
+      "bellman"
+    ]
+  },
+  {
+    "id": "samuel",
+    "year": 1959,
+    "title": "Samuel · Learning to play checkers",
+    "citation": "Arthur Samuel · Some Studies in Machine Learning Using the Game of Checkers",
+    "url": "https://doi.org/10.1147/rd.33.0210",
+    "kind": "Research paper",
+    "concepts": [
+      "samuel"
+    ]
+  },
+  {
     "id": "idf",
     "year": 1972,
     "title": "Inverse document frequency",
@@ -17,6 +39,17 @@
     "url": "https://doi.org/10.1108/eb026526",
     "concepts": [
       "idf"
+    ]
+  },
+  {
+    "id": "actor-critic",
+    "year": 1983,
+    "title": "Barto, Sutton and Anderson · Balancing a pole",
+    "citation": "Barto, Sutton & Anderson · Neuronlike Adaptive Elements That Can Solve Difficult Learning Control Problems",
+    "url": "https://doi.org/10.1109/TSMC.1983.6313077",
+    "kind": "Research paper",
+    "concepts": [
+      "actor-critic"
     ]
   },
   {
@@ -30,6 +63,38 @@
     ]
   },
   {
+    "id": "td",
+    "year": 1988,
+    "title": "Sutton · Temporal-difference learning",
+    "citation": "Richard Sutton · Learning to Predict by the Methods of Temporal Differences",
+    "url": "https://doi.org/10.1007/BF00115009",
+    "kind": "Research paper",
+    "concepts": [
+      "td"
+    ]
+  },
+  {
+    "id": "vision-cnn",
+    "year": 1989,
+    "title": "Convolutional neural networks (CNNs)",
+    "citation": "LeCun et al. · Backpropagation Applied to Handwritten Zip Code Recognition",
+    "url": "https://doi.org/10.1162/neco.1989.1.4.541",
+    "concepts": [
+      "vision-cnn"
+    ]
+  },
+  {
+    "id": "watkins",
+    "year": 1989,
+    "title": "Watkins · Learning action values",
+    "citation": "Christopher Watkins · Learning from Delayed Rewards",
+    "url": "https://www.cs.rhul.ac.uk/home/chrisw/new_thesis.pdf",
+    "kind": "Doctoral thesis",
+    "concepts": [
+      "watkins"
+    ]
+  },
+  {
     "id": "rnn",
     "year": 1990,
     "title": "Recurrent neural networks (RNNs)",
@@ -37,6 +102,63 @@
     "url": "https://doi.org/10.1016/0364-0213(90)90002-E",
     "concepts": [
       "rnn"
+    ]
+  },
+  {
+    "id": "dyna",
+    "year": 1991,
+    "title": "Sutton · Dyna and planning from experience",
+    "citation": "Richard Sutton · Dyna, an Integrated Architecture for Learning, Planning, and Reacting",
+    "url": "https://doi.org/10.1145/122344.122377",
+    "kind": "Research paper",
+    "concepts": [
+      "dyna"
+    ]
+  },
+  {
+    "id": "q-proof",
+    "year": 1992,
+    "title": "When does Q-learning converge?",
+    "citation": "Watkins & Dayan · Q-learning",
+    "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+    "kind": "Research paper",
+    "concepts": [
+      "q-proof",
+      "watkins"
+    ]
+  },
+  {
+    "id": "reinforce",
+    "year": 1992,
+    "title": "Williams · REINFORCE",
+    "citation": "Ronald Williams · Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+    "url": "https://people.cs.umass.edu/~barto/courses/cs687/williams92simple.pdf",
+    "kind": "Research paper",
+    "concepts": [
+      "reinforce"
+    ]
+  },
+  {
+    "id": "tdgammon",
+    "year": 1992,
+    "title": "Learning backgammon through self-play",
+    "citation": "Gerald Tesauro · Practical Issues in Temporal Difference Learning",
+    "url": "https://research.ibm.com/publications/practical-issues-in-temporal-difference-learning",
+    "kind": "Research paper",
+    "concepts": [
+      "tdgammon",
+      "td"
+    ]
+  },
+  {
+    "id": "sarsa",
+    "year": 1994,
+    "title": "On-policy learning · The method later called SARSA",
+    "citation": "Rummery & Niranjan · On-Line Q-Learning Using Connectionist Systems",
+    "url": "https://www.cs.utexas.edu/~shivaram/readings/b2hd-RummeryNiranjan1994.html",
+    "kind": "Report record",
+    "concepts": [
+      "sarsa"
     ]
   },
   {
@@ -50,6 +172,39 @@
     ]
   },
   {
+    "id": "lenet",
+    "year": 1998,
+    "title": "LeNet-5 · Handwritten digit recognition",
+    "citation": "LeCun et al. · Gradient-Based Learning Applied to Document Recognition",
+    "url": "https://yann.lecun.com/exdb/publis/pdf/lecun-01a.pdf",
+    "concepts": [
+      "lenet",
+      "vision-cnn"
+    ]
+  },
+  {
+    "id": "rl-book",
+    "year": 1998,
+    "title": "Sutton and Barto · Reinforcement Learning: An Introduction",
+    "citation": "Richard Sutton & Andrew Barto · Reinforcement Learning: An Introduction, first edition",
+    "url": "https://mitpress.mit.edu/9780262193986/reinforcement-learning/",
+    "kind": "Textbook",
+    "concepts": [
+      "rl-book"
+    ]
+  },
+  {
+    "id": "policy-gradient",
+    "year": 1999,
+    "title": "Sutton et al. · The policy gradient theorem",
+    "citation": "Sutton, McAllester, Singh & Mansour · Policy Gradient Methods for Reinforcement Learning with Function Approximation",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/1999/file/464d828b85b0bed98e80ade0a5c43b0f-Paper.pdf",
+    "kind": "Research paper",
+    "concepts": [
+      "policy-gradient"
+    ]
+  },
+  {
     "id": "nnlm",
     "year": 2003,
     "title": "Neural language models",
@@ -57,6 +212,16 @@
     "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
     "concepts": [
       "nnlm"
+    ]
+  },
+  {
+    "id": "uct",
+    "year": 2006,
+    "title": "UCT · Balancing exploration and exploitation in tree search",
+    "citation": "Kocsis & Szepesvári · Bandit Based Monte-Carlo Planning",
+    "url": "https://doi.org/10.1007/11871842_29",
+    "concepts": [
+      "uct"
     ]
   },
   {
@@ -70,6 +235,17 @@
     ]
   },
   {
+    "id": "alexnet",
+    "year": 2012,
+    "title": "AlexNet · ImageNet classification",
+    "citation": "Krizhevsky, Sutskever & Hinton · ImageNet Classification with Deep Convolutional Neural Networks",
+    "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    "concepts": [
+      "alexnet",
+      "vision-cnn"
+    ]
+  },
+  {
     "id": "word2vec",
     "year": 2013,
     "title": "Word2Vec",
@@ -77,6 +253,17 @@
     "url": "https://arxiv.org/abs/1301.3781",
     "concepts": [
       "word2vec"
+    ]
+  },
+  {
+    "id": "dqn",
+    "year": 2013,
+    "title": "Deep Q-networks · Playing Atari from pixels",
+    "citation": "Mnih et al. · Playing Atari with Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1312.5602",
+    "kind": "Research paper",
+    "concepts": [
+      "dqn"
     ]
   },
   {
@@ -120,6 +307,50 @@
     ]
   },
   {
+    "id": "resnet",
+    "year": 2015,
+    "title": "ResNet · Residual connections",
+    "citation": "He et al. · Deep Residual Learning for Image Recognition",
+    "url": "https://arxiv.org/abs/1512.03385",
+    "concepts": [
+      "resnet",
+      "vision-cnn"
+    ]
+  },
+  {
+    "id": "trpo",
+    "year": 2015,
+    "title": "Trust region policy optimisation",
+    "citation": "Schulman et al. · Trust Region Policy Optimization",
+    "url": "https://arxiv.org/abs/1502.05477",
+    "kind": "Research paper",
+    "concepts": [
+      "trpo"
+    ]
+  },
+  {
+    "id": "alphago",
+    "year": 2016,
+    "title": "AlphaGo · Learning and searching together",
+    "citation": "Silver et al. · Mastering the Game of Go with Deep Neural Networks and Tree Search",
+    "url": "https://www.nature.com/articles/nature16961",
+    "kind": "Research paper",
+    "concepts": [
+      "alphago"
+    ]
+  },
+  {
+    "id": "a3c",
+    "year": 2016,
+    "title": "Asynchronous advantage actor–critic",
+    "citation": "Mnih et al. · Asynchronous Methods for Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1602.01783",
+    "kind": "Research paper",
+    "concepts": [
+      "a3c"
+    ]
+  },
+  {
     "id": "transformer",
     "year": 2017,
     "title": "Transformer",
@@ -127,6 +358,39 @@
     "url": "https://arxiv.org/abs/1706.03762",
     "concepts": [
       "transformer"
+    ]
+  },
+  {
+    "id": "preferences",
+    "year": 2017,
+    "title": "Learning a reward from human comparisons",
+    "citation": "Christiano et al. · Deep Reinforcement Learning from Human Preferences",
+    "url": "https://arxiv.org/abs/1706.03741",
+    "kind": "Research paper",
+    "concepts": [
+      "preferences"
+    ]
+  },
+  {
+    "id": "ppo",
+    "year": 2017,
+    "title": "Proximal policy optimisation",
+    "citation": "Schulman et al. · Proximal Policy Optimization Algorithms",
+    "url": "https://arxiv.org/abs/1707.06347",
+    "kind": "Research paper",
+    "concepts": [
+      "ppo"
+    ]
+  },
+  {
+    "id": "alphazero",
+    "year": 2017,
+    "title": "AlphaZero · Learning from self-play alone",
+    "citation": "Silver et al. · Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+    "url": "https://arxiv.org/abs/1712.01815",
+    "kind": "Research paper",
+    "concepts": [
+      "alphazero"
     ]
   },
   {
@@ -194,6 +458,17 @@
     ]
   },
   {
+    "id": "summary-rl",
+    "year": 2020,
+    "title": "Human feedback for text summarisation",
+    "citation": "Stiennon et al. · Learning to Summarize from Human Feedback",
+    "url": "https://arxiv.org/abs/2009.01325",
+    "kind": "Research paper",
+    "concepts": [
+      "summary-rl"
+    ]
+  },
+  {
     "id": "lora",
     "year": 2021,
     "title": "LoRA · Low-rank adaptation",
@@ -234,7 +509,9 @@
     "url": "https://arxiv.org/abs/2203.02155",
     "kind": "Research paper",
     "concepts": [
-      "rlhf"
+      "rlhf",
+      "ppo",
+      "preferences"
     ]
   },
   {
@@ -313,6 +590,17 @@
     ]
   },
   {
+    "id": "grpo",
+    "year": 2024,
+    "title": "DeepSeekMath · Group relative policy optimisation",
+    "citation": "Shao et al. · DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+    "url": "https://arxiv.org/abs/2402.03300",
+    "kind": "Research paper",
+    "concepts": [
+      "grpo"
+    ]
+  },
+  {
     "id": "r1",
     "year": 2025,
     "title": "DeepSeek-R1 · Training reasoning models",
@@ -321,7 +609,8 @@
     "kind": "Technical report",
     "concepts": [
       "r1",
-      "inference"
+      "inference",
+      "grpo"
     ]
   },
   {

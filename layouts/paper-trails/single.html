@@ -11,7 +11,7 @@
 {{ end }}
 {{ define "trail-source" }}
   {{ $kind := default "Research paper" .kind }}
-  {{ $action := index (dict "Research paper" "Read paper" "Technical report" "Read report" "Model release" "View release") $kind }}
+  {{ $action := index (dict "Research paper" "Read paper" "Technical report" "Read report" "Model release" "View release" "Textbook" "View book" "Doctoral thesis" "Read thesis" "Report record" "View record") $kind }}
   {{ if not $action }}{{ errorf "Invalid source kind for %s" .id }}{{ end }}
   <p class="trail-ref"><strong>{{ .year }} · {{ $kind }}</strong><br>{{ .citation }} <a href="{{ .url }}" target="_blank" rel="noopener">{{ $action }} ↗</a></p>
 {{ end }}
@@ -60,7 +60,7 @@
           <div class="trail-fork" style="--branches:{{ len . }}">
             {{ range . }}
               <div>{{ template "trail-node" . }}
-                {{ if $follow }}{{ with index $follow . }}{{ template "trail-node" . }}{{ end }}{{ end }}
+                {{ if $follow }}{{ with index $follow . }}{{ range . }}{{ template "trail-node" . }}{{ end }}{{ end }}{{ end }}
               </div>
             {{ end }}
           </div>

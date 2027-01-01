@@ -102,3 +102,5 @@
   .trails #domains { flex-wrap:nowrap; }
   .trail-results { flex-wrap:wrap; }
 }
+.trail-grid figure label { display:block; font-size:.85rem; text-align:center; }
+.trails .trail-grid input.edge-slider { display:block; width:92%; margin:.35rem auto; padding:0; accent-color:var(--reading-link); cursor:pointer; }

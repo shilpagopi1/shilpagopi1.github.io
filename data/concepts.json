@@ -151,7 +151,7 @@
     ]
   },
   "cnn": {
-    "label": "CNN",
+    "label": "Text CNN",
     "idea": "Slide a learned filter across neighbouring words. Keep its strongest response anywhere in the sentence. Multiple filters can detect different cues for sentiment.",
     "limitation": "Max pooling discards the exact location of each cue.",
     "diagram": [
@@ -428,7 +428,8 @@
     ],
     "themes": [
       "Fine-tuning",
-      "Alignment"
+      "Alignment",
+      "Policy learning"
     ],
     "aliases": [
       "LLMs",
@@ -512,7 +513,8 @@
     ],
     "themes": [
       "Reasoning",
-      "Inference"
+      "Inference",
+      "Policy learning"
     ],
     "aliases": [
       "LLMs",
@@ -595,7 +597,8 @@
     ],
     "themes": [
       "Fine-tuning",
-      "Reasoning"
+      "Reasoning",
+      "Policy learning"
     ],
     "aliases": [
       "LLMs",
@@ -699,6 +702,570 @@
     "themes": [
       "Inference",
       "Efficiency"
+    ]
+  },
+  "vision-cnn": {
+    "label": "CNN",
+    "idea": "A small filter scans an image using the same weights at every position. A filter that detects a vertical stroke can find it anywhere in a handwritten digit. Its responses form a feature map. Deeper layers combine strokes into shapes. In this example, multiply each highlighted pixel by its filter weight and add the nine products.",
+    "limitation": "One filter sees only a small patch. A vertical stroke alone cannot distinguish a 1 from a 4.",
+    "diagram": [
+      "edge-filter"
+    ],
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
+    ],
+    "aliases": [
+      "CNN",
+      "convolutional neural network"
+    ]
+  },
+  "lenet": {
+    "label": "LeNet-5",
+    "idea": "LeNet-5 alternates convolution with subsampling. The first filters detect local patterns. Subsampling shrinks the feature maps, so later filters can combine information across a larger part of the digit.",
+    "limitation": "Subsampling loses precise position information. A system reading a whole cheque also needs to locate and separate the digits.",
+    "diagram": [
+      "32 × 32 greyscale digit",
+      "Convolution → subsampling",
+      "Convolution → subsampling",
+      "Classify the digit (0–9)"
+    ],
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
+    ],
+    "aliases": [
+      "CNN",
+      "convolutional neural network"
+    ]
+  },
+  "alexnet": {
+    "label": "AlexNet",
+    "idea": "AlexNet trained a deep CNN on labelled colour photographs using two GPUs. Rectified linear units sped up training, while data augmentation and dropout helped the network generalise to new photos.",
+    "limitation": "The classifier scores a fixed set of categories. A high score for “dog” does not tell us where each dog appears in a photo.",
+    "diagram": [
+      "Colour photo",
+      "5 convolutional layers",
+      "3 fully connected layers",
+      "Scores for 1,000 classes"
+    ],
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
+    ],
+    "aliases": [
+      "CNN",
+      "convolutional neural network"
+    ]
+  },
+  "resnet": {
+    "label": "ResNet",
+    "idea": "A residual block keeps a shortcut from its input to its output. The stacked layers learn a correction F(x). Adding that correction to x lets the block preserve useful features even when the correction is small.",
+    "limitation": "Direct addition requires compatible shapes. When a block changes the number of channels or the spatial resolution, the shortcut may need a projection.",
+    "diagram": [
+      "Input x",
+      "Shortcut  |  Learned layers",
+      "x  |  F(x)",
+      "Add → x + F(x)"
+    ],
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Architecture",
+      "Representations"
+    ],
+    "aliases": [
+      "CNN",
+      "convolutional neural network"
+    ]
+  },
+  "bellman": {
+    "label": "Dynamic programming",
+    "idea": "How much is a move worth if its payoff comes later? Break the problem into smaller decisions. For each action, combine its immediate reward with the discounted value of the next state. Here the discount is 0.9.",
+    "limitation": "This planning method assumes a model of outcomes. Learning from experience becomes important when those outcomes are unknown.",
+    "diagram": [
+      "Two possible moves",
+      "Reward 2  |  Reward 4",
+      "2 + 0.9 × 5  |  4 + 0.9 × 1",
+      "6.5 beats 4.9"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning"
+    ],
+    "aliases": [
+      "Richard Bellman",
+      "RL"
+    ]
+  },
+  "samuel": {
+    "label": "Checkers",
+    "idea": "Samuel combined game-tree search with a learned score for board positions. A deeper search could revise an earlier estimate. Playing against itself gave the program more positions to learn from.",
+    "limitation": "The program relied on game-specific knowledge and a set of features chosen by its designer.",
+    "diagram": [
+      "Checkers position",
+      "Look ahead several moves",
+      "Compare position scores",
+      "Revise the evaluation"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Self-play",
+      "Planning"
+    ],
+    "aliases": [
+      "Arthur Samuel",
+      "RL"
+    ]
+  },
+  "actor-critic": {
+    "label": "Actor–critic",
+    "idea": "Imagine balancing a pole by moving a cart. One component learns which way to push. A second learns to predict failure and provides feedback before the pole actually falls. These roles became known as actor and critic.",
+    "limitation": "A poor critic can give the actor misleading feedback. This early system also depended on how the cart and pole state was encoded.",
+    "diagram": [
+      "Observe angle and speed",
+      "Actor chooses a push",
+      "Critic evaluates the change",
+      "Update the next decision"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning",
+      "Value learning"
+    ],
+    "aliases": [
+      "Barto, Sutton & Anderson",
+      "RL"
+    ]
+  },
+  "td": {
+    "label": "TD learning",
+    "idea": "Revise a prediction using the reward and the next prediction, even before the final result arrives. Suppose a state has estimated value 5, the next has value 7, the reward is 0 and there is no discount. TD(0) moves the first estimate towards 7.",
+    "limitation": "The target depends on another estimate. A mistaken prediction can spread to earlier states.",
+    "diagram": [
+      "Current estimate: 5",
+      "Target: 0 + 7 = 7",
+      "TD error: 7 − 5 = 2",
+      "Step size 0.1 → new value 5.2"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Value learning"
+    ],
+    "aliases": [
+      "Richard Sutton",
+      "RL"
+    ]
+  },
+  "watkins": {
+    "label": "Q-learning",
+    "idea": "Q-learning estimates how much reward to expect after taking a particular action in a state. It updates the chosen action using the best estimated next action, even if the agent explores a different one.",
+    "limitation": "An agent cannot reliably value actions it rarely tries. A table of every state and action also grows quickly.",
+    "diagram": [
+      "Take action A",
+      "Receive reward 1",
+      "Next action values: 3 and 5",
+      "Target: 1 + 0.9 × 5 = 5.5"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Value learning"
+    ],
+    "aliases": [
+      "Christopher Watkins",
+      "RL"
+    ]
+  },
+  "dyna": {
+    "label": "Dyna",
+    "idea": "A robot discovers that a doorway is blocked. It updates its route values and its model of the building. Simulated trips through that model let the robot revise other route choices before moving again.",
+    "limitation": "An outdated model can repeatedly teach the agent to take a route that no longer works.",
+    "diagram": [
+      "Real transition",
+      "Update action values and model",
+      "Simulate more transitions",
+      "Update action values again"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning",
+      "Value learning"
+    ],
+    "aliases": [
+      "Richard Sutton",
+      "RL"
+    ]
+  },
+  "q-proof": {
+    "label": "Q-learning convergence",
+    "idea": "Watkins and Dayan proved convergence to optimal action values under conditions including repeated sampling of each state-action pair and suitable learning rates in the tabular setting.",
+    "limitation": "The proof does not automatically extend to a neural network approximating the action values.",
+    "diagram": [
+      "Visit each state-action pair",
+      "Update estimates repeatedly",
+      "Reduce step sizes appropriately",
+      "Converge under stated conditions"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Value learning"
+    ],
+    "aliases": [
+      "Watkins & Dayan",
+      "RL"
+    ]
+  },
+  "reinforce": {
+    "label": "REINFORCE",
+    "idea": "A policy assigns probabilities to actions. Sample a sequence of actions, observe its return and adjust the policy. Actions followed by better returns than a baseline become more likely.",
+    "limitation": "An unusually lucky episode can reinforce a poor decision. Many samples may be needed to separate luck from skill.",
+    "diagram": [
+      "Sample an action",
+      "Observe return 8",
+      "Compare with baseline 5",
+      "Increase its probability"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning"
+    ],
+    "aliases": [
+      "Ronald Williams",
+      "RL"
+    ]
+  },
+  "tdgammon": {
+    "label": "Backgammon",
+    "idea": "A neural network estimates how promising a backgammon position is. By playing both sides and comparing predictions across moves, the system learns from games without an expert labelling each position.",
+    "limitation": "Success depends on the positions encountered in training. Self-play can leave some situations underexplored.",
+    "diagram": [
+      "Play both sides",
+      "Evaluate successive positions",
+      "Apply TD updates",
+      "Play with the revised evaluator"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Self-play",
+      "Value learning"
+    ],
+    "aliases": [
+      "Gerald Tesauro",
+      "RL"
+    ]
+  },
+  "sarsa": {
+    "label": "SARSA",
+    "idea": "Use the next action actually selected by the policy. If the next choices have values 3 and 5 but exploration selects 3, SARSA uses 3 in its update. This accounts for exploratory moves the agent may make.",
+    "limitation": "The learned values reflect the behaviour policy. Persistent exploration can keep it from acting greedily.",
+    "diagram": [
+      "State, action, reward",
+      "Next state, selected action",
+      "Selected value 3, best value 5",
+      "Target: 1 + 0.9 × 3 = 3.7"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Value learning"
+    ],
+    "aliases": [
+      "Rummery & Niranjan",
+      "RL"
+    ]
+  },
+  "rl-book": {
+    "label": "Sutton & Barto",
+    "idea": "The first edition brought dynamic programming, Monte Carlo methods and temporal-difference learning into one framework. An agent acts, observes rewards and updates its behaviour to improve long-term return.",
+    "limitation": "This is a textbook synthesis. The first edition predates modern deep reinforcement learning.",
+    "diagram": [
+      "Agent observes state",
+      "Choose action",
+      "Receive reward and next state",
+      "Learn and repeat"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning",
+      "Value learning",
+      "Policy learning"
+    ],
+    "aliases": [
+      "Richard Sutton & Andrew Barto",
+      "RL"
+    ]
+  },
+  "policy-gradient": {
+    "label": "Policy gradients",
+    "idea": "The policy gradient theorem connects changes in expected return to changes in action probabilities. Under specific conditions a learned critic can help estimate the gradient without explicitly differentiating the distribution of visited states.",
+    "limitation": "The theorem depends on assumptions about the estimator. An arbitrary approximate critic can bias the update.",
+    "diagram": [
+      "Sample actions",
+      "Estimate their value",
+      "Weight policy gradients",
+      "Update policy parameters"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning"
+    ],
+    "aliases": [
+      "Sutton, McAllester, Singh & Mansour",
+      "RL"
+    ]
+  },
+  "dqn": {
+    "label": "DQN",
+    "idea": "A CNN reads a stack of game frames and predicts a value for each joystick action. Experience replay stores past transitions and samples them in random batches, reducing the correlation between training examples.",
+    "limitation": "Learning can require many interactions. The original setup also assumes a discrete set of actions.",
+    "diagram": [
+      "Recent game frames",
+      "CNN extracts visual features",
+      "Value per joystick action",
+      "Choose an action"
+    ],
+    "domains": [
+      "Reinforcement Learning",
+      "Vision"
+    ],
+    "themes": [
+      "Value learning",
+      "Architecture"
+    ],
+    "aliases": [
+      "Mnih et al.",
+      "RL",
+      "CNN"
+    ]
+  },
+  "trpo": {
+    "label": "TRPO",
+    "idea": "A large update can ruin a working policy. TRPO seeks a better policy while constraining how much its action distribution changes on average over sampled states.",
+    "limitation": "Approximating the constrained update takes extra computation. The practical procedure does not guarantee improvement on every step.",
+    "diagram": [
+      "Collect experience",
+      "Estimate advantages",
+      "Constrain policy change",
+      "Take an update"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning"
+    ],
+    "aliases": [
+      "Schulman et al.",
+      "RL"
+    ]
+  },
+  "alphago": {
+    "label": "AlphaGo",
+    "idea": "AlphaGo learned from expert games and improved through self-play. A policy network suggested moves, a value network assessed positions and Monte Carlo tree search explored promising continuations.",
+    "limitation": "Search needs a way to simulate future moves. Go provides exact rules, while many real environments do not.",
+    "diagram": [
+      "Board position",
+      "Policy suggests moves",
+      "Search evaluates continuations",
+      "Play the selected move"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning",
+      "Self-play"
+    ],
+    "aliases": [
+      "Silver et al.",
+      "RL"
+    ]
+  },
+  "a3c": {
+    "label": "A3C",
+    "idea": "Several workers play independent copies of a game. Each actor samples actions and its critic estimates how much better they were than expected. Workers update shared parameters asynchronously.",
+    "limitation": "A worker may calculate its update using parameters that other workers have already changed.",
+    "diagram": [
+      "Worker A  |  Worker B",
+      "Play episodes independently",
+      "Estimate advantages",
+      "Update shared model"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning",
+      "Value learning"
+    ],
+    "aliases": [
+      "Mnih et al.",
+      "RL"
+    ]
+  },
+  "preferences": {
+    "label": "Human preferences",
+    "idea": "Show a reviewer two short clips of agent behaviour. Train a reward predictor from the preferred clips, then use its scores to train the agent. This lets people specify a task by example.",
+    "limitation": "An agent can exploit mistakes in the reward predictor, especially on behaviours the reviewers never saw.",
+    "diagram": [
+      "Clip A  |  Clip B",
+      "Human chooses a clip",
+      "Fit a reward predictor",
+      "Train the policy"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Alignment",
+      "Policy learning"
+    ],
+    "aliases": [
+      "Christiano et al.",
+      "RL"
+    ]
+  },
+  "ppo": {
+    "label": "PPO",
+    "idea": "PPO reuses a batch of experience for several optimisation steps. Its clipped objective limits the incentive to keep increasing the probability of an already favoured action far beyond the old policy.",
+    "limitation": "Clipping the objective does not impose a hard limit on the change in the whole policy.",
+    "diagram": [
+      "Collect a batch",
+      "Compare new and old probabilities",
+      "Clip the surrogate objective",
+      "Update and collect again"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Policy learning"
+    ],
+    "aliases": [
+      "Schulman et al.",
+      "RL"
+    ]
+  },
+  "alphazero": {
+    "label": "AlphaZero",
+    "idea": "Starting with game rules and random play, AlphaZero uses a neural network to guide search. The moves selected by search and the final game result supply training targets for the next network.",
+    "limitation": "Self-play and search consume substantial computation and need a simulator for legal moves.",
+    "diagram": [
+      "Network guides search",
+      "Play a game against itself",
+      "Learn from visits and outcome",
+      "Improve the next search"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning",
+      "Self-play"
+    ],
+    "aliases": [
+      "Silver et al.",
+      "RL"
+    ]
+  },
+  "summary-rl": {
+    "label": "Summarisation",
+    "idea": "Reviewers choose between two summaries of the same post. A reward model learns those preferences. PPO then trains a language model to write summaries that score well while staying close to a reference policy.",
+    "limitation": "A summary can read well while omitting a crucial fact. Reviewer preference alone cannot ensure factual accuracy.",
+    "diagram": [
+      "Post → two summaries",
+      "Reviewer picks one",
+      "Learn a preference score",
+      "Optimise with PPO"
+    ],
+    "domains": [
+      "Reinforcement Learning",
+      "Language"
+    ],
+    "themes": [
+      "Alignment",
+      "Policy learning"
+    ],
+    "aliases": [
+      "Stiennon et al.",
+      "RL"
+    ]
+  },
+  "grpo": {
+    "label": "GRPO",
+    "idea": "Generate several solutions to the same question. GRPO estimates relative advantages from the group’s rewards, avoiding a separate learned value model. A solution that scores above its peers receives a positive signal.",
+    "limitation": "Generating a group costs computation. If every solution receives the same score, relative rewards cannot distinguish them.",
+    "diagram": [
+      "One maths question",
+      "Sample four solutions",
+      "Scores: 0, 1, 0, 0",
+      "Increase weight on solution 2"
+    ],
+    "domains": [
+      "Reinforcement Learning",
+      "Language"
+    ],
+    "themes": [
+      "Policy learning",
+      "Reasoning"
+    ],
+    "aliases": [
+      "Shao et al.",
+      "RL"
+    ]
+  },
+  "uct": {
+    "label": "UCT",
+    "idea": "When searching a game tree, split simulations between promising moves and moves tried only a few times. UCT adds an exploration bonus to the average return of each choice. That bonus shrinks as the choice receives more visits.",
+    "limitation": "Search needs a way to simulate future moves. A small simulation budget can miss a rare but important reply.",
+    "diagram": [
+      "Compare possible moves",
+      "Mean return + exploration bonus",
+      "Simulate a continuation",
+      "Update visits and returns"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Planning"
+    ],
+    "aliases": [
+      "Monte Carlo tree search",
+      "MCTS"
     ]
   }
 }

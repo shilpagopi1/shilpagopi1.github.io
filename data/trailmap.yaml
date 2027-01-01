@@ -5,15 +5,20 @@
   note: "Word2Vec predicts nearby words. GloVe fits co-occurrence counts. A CNN can use these vectors to recognise phrases."
   path: [nnlm]
   branches: [word2vec, glove, deep]
-  follow: {deep: cnn}
+  follow: {deep: [cnn]}
+- title: How do CNNs recognise images?
+  path: [vision-cnn]
+  branches: [lenet, cnn]
+  follow: {lenet: [alexnet, resnet]}
+  note: "In an image, a filter slides across pixel patches. In a sentence, it slides across neighbouring words."
 - title: How do we use context?
   path: [rnn, lstm, seq2seq, attention, transformer]
   branches: [bert, gpt, t5]
-  follow: {gpt: gpt4}
+  follow: {gpt: [gpt4]}
 - title: How do we adapt a model?
   path: [gpt3]
   branches: [rag, lora, flan]
-  follow: {flan: rlhf}
+  follow: {flan: [rlhf]}
   note: "RAG supplies evidence at query time. LoRA changes a small set of parameters. Instruction tuning and human feedback shape how a model responds."
 - title: How do models tackle harder problems?
   path: [cot, o1, r1]
@@ -22,7 +27,7 @@
   inputs: [bert, flan]
   bridge: Generalist decision models
   branches: [jev, t-decision]
-  follow: {jev: jev-study}
+  follow: {jev: [jev-study]}
   note: "Combine the idea of classification with a task described in words. The question defines the choices. The model estimates which choice the evidence supports."
 - title: Where does extra inference compute go?
   path: [inference]
@@ -31,7 +36,7 @@
 - title: What can a model reuse?
   path: [transformer]
   branches: [universal, lora]
-  follow: {universal: loops, lora: task-vectors}
+  follow: {universal: [loops], lora: [task-vectors]}
   note: "Recurrence reuses a block during inference. Adaptation reuses a trained checkpoint and changes its weights."
 - title: What can we predict in embedding space?
   inputs: [lcm, ijepa]
@@ -40,3 +45,28 @@
 - title: How can a robot anticipate an action?
   path: [ijepa, vjepa, vjepa2]
   note: "Moving from images to video adds motion. Action conditioning lets a planner compare possible futures."
+- title: How do rewards travel back in time?
+  path: [bellman, td]
+  branches: [dyna, watkins, sarsa]
+  follow: {watkins: [q-proof, dqn]}
+  note: "Q-learning uses the highest estimated next value. SARSA uses the next action actually taken. Dyna adds simulated experience."
+- title: How can an agent learn a policy?
+  path: [actor-critic, reinforce, policy-gradient]
+  branches: [a3c, trpo]
+  follow: {trpo: [ppo, grpo]}
+  note: "The actor decides what to do. A critic can estimate how much better an action was than expected. GRPO instead compares a group of responses."
+- title: How do games teach planning?
+  path: [samuel, tdgammon, uct, alphago, alphazero]
+  note: "Self-play generates experience. Tree search looks ahead before a move. AlphaGo and AlphaZero combine both ideas."
+- title: How does feedback shape a language model?
+  inputs: [preferences, ppo]
+  bridge: Learning from human feedback
+  path: [summary-rl, rlhf]
+  note: "Comparisons teach a reward model what people prefer. A policy optimiser uses those scores to improve the answers."
+- title: How is reasoning rewarded?
+  path: [grpo, r1]
+  note: "DeepSeekMath compares several answers to the same question. DeepSeek-R1 uses this approach in reasoning training."
+- title: Where should I start with RL?
+  path: [rl-book]
+  branches: [td, actor-critic]
+  note: "Sutton and Barto’s 1998 textbook brings together two questions. What is a state worth? Which action should I take?"

@@ -11,7 +11,57 @@ for(let j=0;j<20;j++){
  art+='<polyline points="'+points.join(' ')+'" fill="none" stroke="var(--reading-link)" opacity=".48" stroke-width=".85"/>';
 }
 el('art').innerHTML=art;
+// A 3×3 cross-correlation with stride one and no padding.
+function edgeExample(position = 0) {
+  const input = [0,0,0,1,1,1];
+  const kernel = [-1,0,1];
+  const output = input.slice(0,4).map((_, i) =>
+    3 * kernel.reduce((sum, weight, j) => sum + input[i+j] * weight, 0)
+  );
+  const x = position % 4, y = Math.floor(position / 4);
+  const label = (cx, cy, text) =>
+    `<text x="${cx}" y="${cy}" font-size="13" text-anchor="middle" fill="var(--primary)">${text}</text>`;
+  function grid(values, cx, name, size) {
+    const width = values.length * size;
+    let svg = label(cx, 17, name);
+    for (let row=0; row<values.length; row++) {
+      values.forEach((v, col) => {
+        const left = cx - width/2 + col*size, top = 87 - width/2 + row*size;
+        svg += `<rect x="${left}" y="${top}" width="${size}" height="${size}" fill="var(--theme)" stroke="var(--tertiary)"/>`;
+        if (values !== kernel && v) svg += `<rect x="${left}" y="${top}" width="${size}" height="${size}" fill="currentColor" opacity=".24"/>`;
+        svg += label(left+size/2, top+size/2+4, v);
+      });
+    }
+    if (values !== kernel) {
+      const span = values === input ? 3*size : size;
+      svg += `<rect x="${cx-width/2+x*size}" y="${87-width/2+y*size}" width="${span}" height="${span}" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+    }
+    return svg;
+  }
+  return `<svg viewBox="0 0 360 170" aria-hidden="true">
+    ${grid(input,62,'Image',18)}${grid(kernel,187,'Filter',24)}${grid(output,303,'Feature map',22)}
+    ${label(134,91,'×')}${label(242,91,'→')}
+    ${label(180,160,output[x] ? 'Edge detected · 3' : 'Uniform patch · 0')}
+    </svg>`;
+}
+function edgeCaption(n) {
+  return `Patch ${n+1} of 16. ${[1,2].includes(n%4) ? 'Edge detected, response 3' : 'Uniform patch, response 0'}`;
+}
+// Delegate events so the same control also works in a cloned map dialog.
+document.querySelector('.trails').addEventListener('input', event => {
+  const slider = event.target;
+  if (!slider.matches('.edge-slider')) return;
+  const n = slider.valueAsNumber;
+  slider.setAttribute('aria-valuetext', edgeCaption(n));
+  slider.closest('figure').querySelector('svg').outerHTML = edgeExample(n);
+});
+
 function diagram(rows){
+ if (rows[0] === 'edge-filter') {
+   return `<figure>${edgeExample()}<label>Slide the filter
+     <input class="edge-slider" type="range" min="0" max="15" value="0" aria-valuetext="${edgeCaption(0)}">
+   </label></figure>`;
+ }
  const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
  rows = rows.map(escape);
  const label=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="var(--primary)" font-size="14">${s}</text>`;
@@ -35,7 +85,7 @@ function diagram(rows){
 
 const root = document.querySelector('.trails');
 const rows = [...root.querySelectorAll('.trail-row')];
-const search = root.querySelector('input');
+const search = root.querySelector('input[type=search]');
 let domain = 'All';
 const theme = el('theme-filter');
 const jump = el('track');

@@ -1,0 +1,70 @@
+{{ define "trail-node" }}
+  {{ $p := index (where site.Data.trails "id" .) 0 }}
+  {{ if not $p }}{{ errorf "Unknown Paper Trails node %s" . }}{{ end }}
+  <button type="button" data-node="{{ . }}" aria-label="{{ $p.label }}">{{ $p.label }}{{ with $p.architecture }}<small>{{ . }}</small>{{ end }}</button>
+{{ end }}
+{{ define "main" }}
+<article class="trails">
+  <header class="post-header">
+    <div><h1 class="post-title">{{ .Title }}</h1>{{ .Content }}</div>
+    <svg id="art" viewBox="0 0 470 180" aria-hidden="true"></svg>
+  </header>
+  <div class="trail-switch" hidden>
+    <button aria-pressed="true" data-view="timeline">Chronological</button>
+    <button aria-pressed="false" data-view="concepts">Concept map</button>
+  </div>
+  <section id="concepts" hidden>
+    <p>Select a method to explore its paper. Arrows connect related ideas and may span several papers.</p>
+    <div class="trail-forest">
+    {{ range site.Data.trailmap }}
+      <section>
+        <div class="entry-header"><h2>{{ .title }}</h2></div>
+        {{ range .path }}{{ template "trail-node" . }}{{ end }}
+        {{ $follow := .follow }}
+        {{ with .branches }}
+          <div class="trail-fork" style="--branches:{{ len . }}">
+            {{ range . }}
+              <div>{{ template "trail-node" . }}
+                {{ if $follow }}{{ with index $follow . }}{{ template "trail-node" . }}{{ end }}{{ end }}
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+        {{ with .note }}<p>{{ . }}</p>{{ end }}
+      </section>
+    {{ end }}
+    </div>
+    <dialog aria-labelledby="trail-title"><form method="dialog"><button>Close ×</button></form><div id="trail-detail"></div></dialog>
+  </section>
+  <section id="timeline">
+    <div class="trail-controls" hidden>
+      <div id="topics">
+        <button aria-pressed="true">NLP</button>
+        {{ range uniq (apply site.Data.trails "index" "." "topic") }}
+          <button aria-pressed="false">{{ . }}</button>
+        {{ end }}
+      </div>
+      <div class="trail-tools"><span id="count" aria-live="polite"></span><div id="track"></div>
+        <input type="search" aria-label="Search papers" placeholder="Search papers…">
+      </div>
+    </div>
+    {{ range sort site.Data.trails "year" }}
+      <div class="trail-row" data-topic="{{ .topic }}" id="{{ .id }}">
+        <time>{{ .year }}</time>
+        <details {{ if eq .id "bow" }}open{{ end }}>
+          <summary class="entry-header"><h2>{{ .title }}</h2></summary>
+          <div class="post-content">
+            <div class="trail-grid">
+              <div><p>{{ .idea | markdownify }}</p><p><strong>Limitation</strong> · {{ .limitation | markdownify }}</p></div>
+              <div data-diagram="{{ .diagram | jsonify }}"></div>
+            </div>
+            <p class="trail-ref">{{ .citation }} <a href="{{ .url }}" target="_blank" rel="noopener">Read paper ↗</a></p>
+          </div>
+        </details>
+      </div>
+    {{ end }}
+  </section>
+</article>
+{{ $script := resources.Get "trails.js" | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}

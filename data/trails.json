@@ -1,0 +1,267 @@
+[
+  {
+    "id": "bow",
+    "label": "Bag of Words",
+    "year": 1954,
+    "topic": "Retrieval",
+    "title": "Bag of Words",
+    "citation": "Harris · Distributional Structure",
+    "url": "https://doi.org/10.1080/00437956.1954.11659520",
+    "idea": "Represent a document by counting each word. In “the cat chased the dog”, the word “the” appears twice. Each count becomes one coordinate in a vector.",
+    "limitation": "Swap the cat and dog. The meaning changes, but the counts stay identical. Harris’s paper is a historical reference for the phrase “bag of words”.",
+    "diagram": []
+  },
+  {
+    "id": "idf",
+    "label": "IDF",
+    "year": 1972,
+    "topic": "Retrieval",
+    "title": "Inverse document frequency",
+    "citation": "Spärck Jones · A Statistical Interpretation of Term Specificity and Its Application in Retrieval",
+    "url": "https://doi.org/10.1108/eb026526",
+    "idea": "If nearly every review mentions “food”, that word tells us little about which reviews to retrieve. IDF gives rarer terms more weight.",
+    "limitation": "IDF alone ignores how frequently a word appears inside a particular document.",
+    "diagram": [
+      "100 reviews",
+      "food in 90  |  dosa in 5",
+      "ln(100/90)  |  ln(100/5)",
+      "0.11  |  3.00"
+    ]
+  },
+  {
+    "id": "tfidf",
+    "label": "TF-IDF",
+    "year": 1988,
+    "topic": "Retrieval",
+    "title": "TF-IDF",
+    "citation": "Salton & Buckley · Term-weighting Approaches in Automatic Text Retrieval",
+    "url": "https://doi.org/10.1016/0306-4573(88)90021-0",
+    "idea": "Multiply a term’s frequency in one document by its rarity across the collection. This paper compares weighting schemes. The example uses raw counts and natural logs.",
+    "limitation": "“Dosa” and “dosai” still occupy separate coordinates. Matching spelling variants needs another step.",
+    "diagram": [
+      "food × 4  |  dosa × 2",
+      "4 × 0.11  |  2 × 3.00",
+      "0.44  |  6.00"
+    ]
+  },
+  {
+    "id": "rnn",
+    "label": "RNN",
+    "year": 1990,
+    "topic": "Neural networks",
+    "title": "Recurrent neural networks (RNNs)",
+    "citation": "Elman · Finding Structure in Time",
+    "url": "https://doi.org/10.1016/0364-0213(90)90002-E",
+    "idea": "Read one word at a time. Each step combines the current input with a hidden state carried forward from the previous step. Word order now matters.",
+    "limitation": "A single state must carry information across many steps. Earlier details can fade.",
+    "diagram": [
+      "the  →  cat  →  sleeps",
+      "h₁   →   h₂   →   h₃",
+      "next word prediction"
+    ]
+  },
+  {
+    "id": "lstm",
+    "label": "LSTM",
+    "year": 1997,
+    "topic": "Neural networks",
+    "title": "Long short-term memory (LSTM)",
+    "citation": "Hochreiter & Schmidhuber · Long Short-Term Memory",
+    "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+    "idea": "An LSTM uses a memory cell to carry information over many steps. Gates control what gets written and what the model reads out.",
+    "limitation": "Each step still depends on the previous state, limiting parallel training across positions.",
+    "diagram": [
+      "input gate",
+      "memory cell",
+      "output gate"
+    ]
+  },
+  {
+    "id": "nnlm",
+    "label": "Neural language models",
+    "year": 2003,
+    "topic": "Word embeddings",
+    "title": "Neural language models",
+    "citation": "Bengio et al. · A Neural Probabilistic Language Model",
+    "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+    "idea": "Learn a vector for each word while training a neural network to predict the next word. Similar vectors let the model share what it learns across contexts.",
+    "limitation": "The network only sees a fixed number of preceding words.",
+    "diagram": [
+      "the  |  cat",
+      "vector 1  |  vector 2",
+      "hidden layer",
+      "P(next word)"
+    ]
+  },
+  {
+    "id": "deep",
+    "label": "Deep NLP",
+    "year": 2011,
+    "topic": "Neural networks",
+    "title": "Deep neural networks for NLP",
+    "citation": "Collobert et al. · Natural Language Processing (Almost) from Scratch",
+    "url": "https://www.jmlr.org/papers/v12/collobert11a.html",
+    "idea": "Learn features from word vectors through stacked layers. For “Paris”, one task identifies a location and another a proper noun. Different tasks can share representations while using their own output layers.",
+    "limitation": "Local windows offer limited context. Sentence-level models need another way to combine features.",
+    "diagram": [
+      "Paris shines",
+      "shared word vectors",
+      "hidden features for Paris",
+      "location  |  proper noun"
+    ]
+  },
+  {
+    "id": "word2vec",
+    "label": "Word2Vec",
+    "year": 2013,
+    "topic": "Word embeddings",
+    "title": "Word2Vec",
+    "citation": "Mikolov et al. · Efficient Estimation of Word Representations in Vector Space",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "idea": "CBOW averages nearby word vectors to predict a missing word. Skip-gram reverses the task and uses the centre word to predict nearby words individually.",
+    "limitation": "Both learn a fixed vector for each word. “Bank” gets the same vector beside “river” and “loan”.",
+    "diagram": [
+      "CBOW  |  Skip-gram",
+      "cats + milk  |  drink",
+      "average  |  centre vector",
+      "drink  |  cats, milk"
+    ]
+  },
+  {
+    "id": "glove",
+    "label": "GloVe",
+    "year": 2014,
+    "topic": "Word embeddings",
+    "title": "GloVe",
+    "citation": "Pennington et al. · GloVe: Global Vectors for Word Representation",
+    "url": "https://aclanthology.org/D14-1162/",
+    "idea": "Count how often words occur near one another across a corpus. Train vectors so their dot products plus bias terms approximate log co-occurrence counts.",
+    "limitation": "The counts aggregate different senses of a word into a single representation.",
+    "diagram": [
+      "ice + cold  |  steam + hot",
+      "co-occurrence matrix",
+      "weighted log-count fit",
+      "word vectors"
+    ]
+  },
+  {
+    "id": "cnn",
+    "label": "CNN",
+    "year": 2014,
+    "topic": "Neural networks",
+    "title": "CNNs for sentence classification",
+    "citation": "Kim · Convolutional Neural Networks for Sentence Classification",
+    "url": "https://arxiv.org/abs/1408.5882",
+    "idea": "Slide a learned filter across neighbouring words. Keep its strongest response anywhere in the sentence. Multiple filters can detect different cues for sentiment.",
+    "limitation": "Max pooling discards the exact location of each cue.",
+    "diagram": [
+      "the food was very good",
+      "was very  |  very good",
+      "0.2  |  0.9",
+      "max = 0.9"
+    ]
+  },
+  {
+    "id": "seq2seq",
+    "label": "Seq2Seq",
+    "year": 2014,
+    "topic": "Neural networks",
+    "title": "Sequence to sequence",
+    "citation": "Sutskever et al. · Sequence to Sequence Learning with Neural Networks",
+    "url": "https://arxiv.org/abs/1409.3215",
+    "idea": "One LSTM reads a sentence. Another uses its final state to generate a translation, one word at a time. The two sentences can have different lengths.",
+    "limitation": "A single fixed-size representation must capture the entire source sentence.",
+    "diagram": [
+      "good morning",
+      "LSTM encoder",
+      "fixed state",
+      "LSTM decoder → bonjour"
+    ]
+  },
+  {
+    "id": "attention",
+    "label": "Attention",
+    "year": 2014,
+    "topic": "Neural networks",
+    "title": "Attention for translation",
+    "citation": "Bahdanau et al. · Neural Machine Translation by Jointly Learning to Align and Translate",
+    "url": "https://arxiv.org/abs/1409.0473",
+    "idea": "For each output word, the decoder learns how much weight to give each source position. It can focus on a different part of the input at each step.",
+    "limitation": "The encoder and decoder still process tokens recurrently. The weights shown are illustrative.",
+    "diagram": [
+      "black  |  cat",
+      "0.1  |  0.9",
+      "weighted context",
+      "chat"
+    ]
+  },
+  {
+    "id": "transformer",
+    "label": "Transformer",
+    "year": 2017,
+    "topic": "Transformers",
+    "title": "Transformer",
+    "citation": "Vaswani et al. · Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "idea": "Self-attention lets each token combine information from other tokens. The original encoder reads the source sentence. The decoder attends to that representation while generating a translation.",
+    "limitation": "Full self-attention compares every pair of positions. Doubling sequence length quadruples the number of scores.",
+    "diagram": [
+      "“good morning”",
+      "encoder self-attention",
+      "decoder + cross-attention",
+      "“bonjour”"
+    ]
+  },
+  {
+    "id": "gpt",
+    "label": "GPT",
+    "year": 2018,
+    "topic": "Transformers",
+    "title": "GPT · Decoder only",
+    "citation": "Radford et al. · Improving Language Understanding by Generative Pre-Training",
+    "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+    "idea": "Train a Transformer decoder to predict the next token. A causal mask hides future tokens from each prediction.",
+    "limitation": "Generating a passage requires repeated predictions, each conditioned on the tokens already written.",
+    "diagram": [
+      "the",
+      "the cat",
+      "the cat sleeps"
+    ],
+    "architecture": "Decoder only"
+  },
+  {
+    "id": "bert",
+    "label": "BERT",
+    "year": 2018,
+    "topic": "Transformers",
+    "title": "BERT · Encoder only",
+    "citation": "Devlin et al. · BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "idea": "Mask some input tokens and predict them using context on both sides. A word representation can now change with its sentence.",
+    "limitation": "Masked prediction assumes surrounding context is available. Open-ended generation needs a different decoding strategy.",
+    "diagram": [
+      "river  |  [MASK]  |  flooded",
+      "bidirectional encoder",
+      "bank"
+    ],
+    "architecture": "Encoder only"
+  },
+  {
+    "id": "t5",
+    "label": "T5",
+    "year": 2019,
+    "topic": "Transformers",
+    "title": "T5 · Encoder-decoder",
+    "citation": "Raffel et al. · Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "url": "https://arxiv.org/abs/1910.10683",
+    "idea": "Express tasks as text in and text out. The encoder reads a task prefix and input. The decoder produces an answer, whether it is a label, translation or summary.",
+    "limitation": "Even classification requires decoding text and mapping the output back to a valid label.",
+    "diagram": [
+      "sentiment: loved the dosa",
+      "encoder",
+      "decoder",
+      "positive"
+    ],
+    "architecture": "Encoder-decoder"
+  }
+]

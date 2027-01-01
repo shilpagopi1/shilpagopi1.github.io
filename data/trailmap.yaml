@@ -1,0 +1,11 @@
+- title: How do we weight words?
+  note: "Counting terms gives every occurrence the same weight. IDF introduces rarity across documents. TF-IDF combines both signals."
+  path: [bow, idf, tfidf]
+- title: How do we learn features?
+  note: "Word2Vec predicts nearby words. GloVe fits co-occurrence counts. A CNN can use these vectors to recognise phrases."
+  path: [nnlm]
+  branches: [word2vec, glove, deep]
+  follow: {deep: cnn}
+- title: How do we use context?
+  path: [rnn, lstm, seq2seq, attention, transformer]
+  branches: [bert, gpt, t5]

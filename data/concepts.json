@@ -1267,5 +1267,342 @@
       "Monte Carlo tree search",
       "MCTS"
     ]
+  },
+  "devise": {
+    "label": "DeViSE",
+    "idea": "Project an image into the same space as word vectors learned from text. Train the image to rank closer to its correct label than to competing labels. At prediction time, even a label unseen in image training can be a candidate.",
+    "limitation": "Words that occur in similar contexts can look very different. The geometry of a text embedding only partly captures visual similarity.",
+    "diagram": [
+      "Image features  |  Label vectors",
+      "Project into a common space",
+      "Rank candidate labels"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Representations"
+    ]
+  },
+  "show-tell": {
+    "label": "Show and Tell",
+    "idea": "A CNN encodes the photograph. An LSTM uses that representation to generate a sentence one word at a time. Given a breakfast photo, it might produce “A cup of coffee sits beside a plate.”",
+    "limitation": "Compressing the whole image into one vector can lose small details, such as the number of cups.",
+    "diagram": [
+      "Breakfast photo",
+      "CNN encodes the image",
+      "LSTM predicts successive words",
+      "A cup beside a plate"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Generation"
+    ]
+  },
+  "vqa": {
+    "label": "VQA",
+    "idea": "Ask different questions about the same image. A caption might simply mention a table, but “How many cups are on it?” requires the model to locate and count a specific object.",
+    "limitation": "A model can exploit common answers in the training set. A correct answer alone does not show that it used the image.",
+    "diagram": [
+      "Photo  |  How many cups?",
+      "Identify the cups",
+      "Count them",
+      "Answer: two"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Evaluation"
+    ]
+  },
+  "vilbert": {
+    "label": "ViLBERT",
+    "idea": "Two Transformer streams process words and image regions separately. Co-attention lets each stream consult the other. The word “cup” can draw information from the part of the image showing a cup.",
+    "limitation": "Region features depend on an object detector. A missed object may never reach the language stream.",
+    "diagram": [
+      "Image regions  |  Words",
+      "Visual stream  |  Text stream",
+      "Exchange information via attention",
+      "Answer a question"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Pretraining"
+    ]
+  },
+  "simclr": {
+    "label": "SimCLR",
+    "idea": "Create two views of the same photograph with random crops and colour changes. Train the encoder to bring those two views together relative to views of other images in the batch.",
+    "limitation": "Aggressive crops may remove the object of interest. Two different photographs of the same dish can also become negative examples.",
+    "diagram": [
+      "One photograph",
+      "Crop A  |  Crop B",
+      "Shared encoder and projection",
+      "Contrast with other photographs"
+    ],
+    "domains": [
+      "Vision"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Representations"
+    ]
+  },
+  "clip": {
+    "label": "CLIP",
+    "idea": "An image encoder and a text encoder each produce a vector. For every batch, CLIP scores every image against every caption. Training rewards the correct pairing in both directions. At search time, a text query can rank photos by cosine similarity.",
+    "limitation": "A different photo can also match the caption. For example, two photos of a dosa may compete even though both are relevant.",
+    "diagram": [
+      "clip-matrix"
+    ],
+    "domains": [
+      "Multimodal",
+      "Vision",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Representations",
+      "Pretraining"
+    ],
+    "aliases": [
+      "Contrastive Language–Image Pre-training",
+      "zero-shot classification",
+      "image search"
+    ]
+  },
+  "align": {
+    "label": "ALIGN",
+    "idea": "Train separate image and text encoders on a large collection of web images and their alt text. Contrastive training teaches paired items to score above alternative matches.",
+    "limitation": "Alt text can describe the web page instead of the picture. Some pairs therefore teach the wrong association.",
+    "diagram": [
+      "Web image  |  Alt text",
+      "Image encoder  |  Text encoder",
+      "Compare paired vectors",
+      "Rank images by a text query"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Pretraining"
+    ]
+  },
+  "dalle": {
+    "label": "DALL·E",
+    "idea": "Compress an image into a grid of discrete tokens. A Transformer reads the caption and predicts the image tokens in sequence. A decoder turns those tokens into pixels.",
+    "limitation": "Predicting many tokens in order takes time, and the compression step can discard fine detail.",
+    "diagram": [
+      "“A teapot shaped like a pear”",
+      "Text tokens",
+      "Generate image tokens",
+      "Decode to pixels"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Generation",
+      "Architecture"
+    ]
+  },
+  "ldm": {
+    "label": "Latent diffusion",
+    "idea": "Learn to denoise a compressed image representation. With text conditioning, cross-attention brings the prompt into the denoising process. The decoder converts the final representation into a full image.",
+    "limitation": "The autoencoder limits recoverable detail, and repeated denoising still costs inference time.",
+    "diagram": [
+      "Latent noise  |  Text prompt",
+      "Condition denoising on text",
+      "Refine the latent representation",
+      "Decode the image"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Generation",
+      "Efficiency"
+    ]
+  },
+  "blip": {
+    "label": "BLIP",
+    "idea": "BLIP combines contrastive learning, image–text matching and caption generation. Its training pipeline generates extra captions and filters out weak matches to improve noisy web data.",
+    "limitation": "The captioner and filter can share blind spots. A rare but correct description may be discarded.",
+    "diagram": [
+      "Image and web text",
+      "Generate more captions",
+      "Filter weak image–text pairs",
+      "Train for retrieval and generation"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Generation",
+      "Pretraining"
+    ]
+  },
+  "flamingo": {
+    "label": "Flamingo",
+    "idea": "Insert gated cross-attention layers into a frozen language model. A resampler turns each image or video into a fixed number of visual tokens. A prompt can mix visual examples with text before asking a new question.",
+    "limitation": "Reducing a complex scene to a fixed number of tokens can hide small details.",
+    "diagram": [
+      "Images or video",
+      "Resample visual features",
+      "Mix with text via cross-attention",
+      "Generate an answer"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Inference"
+    ]
+  },
+  "clap": {
+    "label": "CLAP",
+    "idea": "Pair a sound recording with a description. Contrastive training places them in a shared space so a query such as “coffee beans grinding” can retrieve audio without a transcript.",
+    "limitation": "A clip can contain several sounds while its caption names only one. The unmentioned sounds may be difficult to retrieve.",
+    "diagram": [
+      "Audio clip  |  Sound description",
+      "Audio encoder  |  Text encoder",
+      "Compare vectors",
+      "Rank clips"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Representations"
+    ]
+  },
+  "blip2": {
+    "label": "BLIP-2",
+    "idea": "A small Querying Transformer learns to extract useful features from a frozen vision encoder. Its output becomes a visual prompt for a frozen language model. Training focuses on the connection between the two.",
+    "limitation": "The bridge can transmit only a limited amount of visual information, and both frozen models retain their original weaknesses.",
+    "diagram": [
+      "Frozen image encoder",
+      "Learned queries extract features",
+      "Project into language model input",
+      "Frozen language model"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Efficiency",
+      "Contrastive learning"
+    ]
+  },
+  "siglip": {
+    "label": "SigLIP",
+    "idea": "CLIP normalises scores across candidate matches. SigLIP applies a sigmoid loss to each image–text pair independently. This removes the need for a global softmax denominator across the batch.",
+    "limitation": "The choice and balance of positive and negative pairs still affect training. A mismatched label can still penalise a valid pairing.",
+    "diagram": [
+      "Photo and caption",
+      "Compute similarity",
+      "Apply sigmoid to the scaled score",
+      "Compare with match label"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Efficiency"
+    ]
+  },
+  "llava": {
+    "label": "LLaVA",
+    "idea": "Project CLIP image features into a language model’s input space. Fine-tune on visual instructions and responses so the model can answer follow-up questions about an image.",
+    "limitation": "The original instruction data used text descriptions of images to generate conversations. Missing visual details can carry through to training.",
+    "diagram": [
+      "CLIP vision features",
+      "Project into language embeddings",
+      "Add a question",
+      "Generate a conversational reply"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Fine-tuning",
+      "Alignment"
+    ]
+  },
+  "imagebind": {
+    "label": "ImageBind",
+    "idea": "Use images as a common anchor for text, audio, depth, thermal readings and motion sensor data. A shared embedding space allows comparisons even between modalities that were never paired directly during training.",
+    "limitation": "Two signals can share visual context without sharing meaning. A beach image might align with both waves and seagull calls.",
+    "diagram": [
+      "Text, sound and sensor data",
+      "Align each modality with images",
+      "Shared embedding space",
+      "Retrieve an image from audio"
+    ],
+    "domains": [
+      "Multimodal",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Representations"
+    ]
+  },
+  "siglip2": {
+    "label": "SigLIP 2",
+    "idea": "Combine the image–text sigmoid objective with captioning, self-distillation and masked prediction. The encoder learns both global image meaning and features useful for locating individual objects.",
+    "limitation": "Good global retrieval does not guarantee accurate localisation. Evaluate both on the target languages and image types.",
+    "diagram": [
+      "Multilingual image–text pairs",
+      "Global and local training signals",
+      "Visual encoder",
+      "Retrieval  |  Localisation"
+    ],
+    "domains": [
+      "Multimodal",
+      "Vision",
+      "Retrieval"
+    ],
+    "themes": [
+      "Contrastive learning",
+      "Pretraining",
+      "Representations"
+    ]
+  },
+  "qwen-vl": {
+    "label": "Qwen2.5-VL",
+    "idea": "Use variable image resolution and adaptive video sampling to process documents and videos. A menu photo can call for reading small prices, while a video question may require locating an event in time.",
+    "limitation": "More pixels and frames can increase the number of visual tokens. A blurred digit on a menu may remain ambiguous at any resolution.",
+    "diagram": [
+      "Menu photo  |  Video clip",
+      "Adapt spatial or temporal sampling",
+      "Encode visual tokens",
+      "Answer with text or coordinates"
+    ],
+    "domains": [
+      "Multimodal"
+    ],
+    "themes": [
+      "Architecture",
+      "Inference"
+    ]
   }
 }

@@ -104,3 +104,11 @@
 }
 .trail-grid figure label { display:block; font-size:.85rem; text-align:center; }
 .trails .trail-grid input.edge-slider { display:block; width:92%; margin:.35rem auto; padding:0; accent-color:var(--reading-link); cursor:pointer; }
+.trails .clip-demo { text-align:center; color:var(--primary); font-size:.9rem; padding:1rem .65rem; }
+.trails .clip-demo select { margin-left:.4rem; padding:.3rem .7rem; }
+.trails .clip-demo table { display:table; width:100%; table-layout:fixed; border-collapse:separate; border-spacing:3px; margin:.6rem 0; }
+.trails .clip-demo table :is(th,td) { min-width:0!important; font-size:clamp(.75rem,1.5vw,.89rem); padding:.32rem 0; text-align:center; border:0; border-radius:4px; }
+.trails .clip-demo td { background:var(--theme); }
+.trails .clip-demo td.compared { box-shadow:inset 0 0 0 1px var(--reading-link); }
+.trails .clip-demo td.best { background:var(--reading-link); color:var(--theme); font-weight:600; }
+.trails .clip-demo small { display:block; margin-top:.2rem; color:var(--secondary); }

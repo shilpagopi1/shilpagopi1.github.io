@@ -56,7 +56,46 @@ document.querySelector('.trails').addEventListener('input', event => {
   slider.closest('figure').querySelector('svg').outerHTML = edgeExample(n);
 });
 
+// Illustrative cosine similarities, not measured outputs from a model.
+const foods = ['Dosa', 'Idli', 'Coffee'];
+const scores = [[.86,.49,.13],[.54,.81,.08],[.12,.09,.90]];
+function clipMatrix() {
+  const headers = foods.map(name => `<th scope="col">${name}</th>`).join('');
+  const body = scores.map((row, i) => `<tr><th scope="row">${foods[i]}</th>
+    ${row.map(score => `<td>${score.toFixed(2)}</td>`).join('')}</tr>`).join('');
+  return `<figure class="clip-demo">
+    <label>Query
+      <select aria-label="Choose an image or a caption">
+        ${['Photo','Caption'].map((type,d) => foods.map((food,i) =>
+          `<option value="${3*d+i}">${type} · ${food}</option>`).join('')).join('')}
+      </select>
+    </label>
+    <table aria-label="Illustrative cosine similarity. Rows are photos, columns are captions.">
+      <thead><tr><th>Photo ↓<br>Text →</th>${headers}</tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+    <output aria-live="polite"></output>
+    <small>Illustrative cosine similarities</small>
+  </figure>`;
+}
+function highlightMatch(select) {
+  const figure = select.closest('figure');
+  const byText = Number(select.value) >= 3;
+  const index = Number(select.value) % 3;
+  const candidates = byText ? scores.map(row => row[index]) : scores[index];
+  const best = candidates.indexOf(Math.max(...candidates));
+  figure.querySelectorAll('td').forEach((cell,k) => {
+    const row = Math.floor(k / 3), col = k % 3;
+    const active = (byText ? col : row) === index;
+    cell.classList.toggle('compared', active);
+    cell.classList.toggle('best', active && (byText ? row : col) === best);
+  });
+  figure.querySelector('output').textContent =
+    `Best ${byText ? 'photo' : 'caption'} · ${foods[best]} (${candidates[best].toFixed(2)})`;
+}
+
 function diagram(rows){
+ if (rows[0] === 'clip-matrix') return clipMatrix();
  if (rows[0] === 'edge-filter') {
    return `<figure>${edgeExample()}<label>Slide the filter
      <input class="edge-slider" type="range" min="0" max="15" value="0" aria-valuetext="${edgeCaption(0)}">
@@ -111,6 +150,11 @@ theme.onchange = filterPapers;
 for (const box of root.querySelectorAll('[data-diagram]')) {
   box.innerHTML = diagram(JSON.parse(box.dataset.diagram));
 }
+
+root.querySelectorAll('.clip-demo select').forEach(highlightMatch);
+root.addEventListener('change', event => {
+  if (event.target.matches('.clip-demo select')) highlightMatch(event.target);
+});
 
 function filterPapers() {
   const term = search.value.trim().toLowerCase();

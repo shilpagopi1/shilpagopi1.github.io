@@ -267,6 +267,16 @@
     ]
   },
   {
+    "id": "devise",
+    "year": 2013,
+    "title": "DeViSE · Connecting images to words",
+    "citation": "Frome et al. · DeViSE: A Deep Visual-Semantic Embedding Model",
+    "url": "https://papers.nips.cc/paper_files/paper/2013/hash/7cce53cf90577442771720a370c3c723-Abstract.html",
+    "concepts": [
+      "devise"
+    ]
+  },
+  {
     "id": "glove",
     "year": 2014,
     "title": "GloVe",
@@ -307,6 +317,16 @@
     ]
   },
   {
+    "id": "show-tell",
+    "year": 2014,
+    "title": "Show and Tell · Image captioning",
+    "citation": "Vinyals et al. · Show and Tell: A Neural Image Caption Generator",
+    "url": "https://arxiv.org/abs/1411.4555",
+    "concepts": [
+      "show-tell"
+    ]
+  },
+  {
     "id": "resnet",
     "year": 2015,
     "title": "ResNet · Residual connections",
@@ -326,6 +346,16 @@
     "kind": "Research paper",
     "concepts": [
       "trpo"
+    ]
+  },
+  {
+    "id": "vqa",
+    "year": 2015,
+    "title": "Visual question answering",
+    "citation": "Agrawal et al. · VQA: Visual Question Answering",
+    "url": "https://arxiv.org/abs/1505.00468",
+    "concepts": [
+      "vqa"
     ]
   },
   {
@@ -436,6 +466,16 @@
     ]
   },
   {
+    "id": "vilbert",
+    "year": 2019,
+    "title": "ViLBERT · Cross-modal attention",
+    "citation": "Lu et al. · ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks",
+    "url": "https://arxiv.org/abs/1908.02265",
+    "concepts": [
+      "vilbert"
+    ]
+  },
+  {
     "id": "rag",
     "year": 2020,
     "title": "Retrieval-augmented generation (RAG)",
@@ -469,6 +509,16 @@
     ]
   },
   {
+    "id": "simclr",
+    "year": 2020,
+    "title": "SimCLR · Contrastive learning from images",
+    "citation": "Chen et al. · A Simple Framework for Contrastive Learning of Visual Representations",
+    "url": "https://arxiv.org/abs/2002.05709",
+    "concepts": [
+      "simclr"
+    ]
+  },
+  {
     "id": "lora",
     "year": 2021,
     "title": "LoRA · Low-rank adaptation",
@@ -488,6 +538,46 @@
     "kind": "Research paper",
     "concepts": [
       "flan"
+    ]
+  },
+  {
+    "id": "clip",
+    "year": 2021,
+    "title": "CLIP · Contrastive image–text learning",
+    "citation": "Radford et al. · Learning Transferable Visual Models From Natural Language Supervision",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "concepts": [
+      "clip"
+    ]
+  },
+  {
+    "id": "align",
+    "year": 2021,
+    "title": "ALIGN · Learning from noisy image–text pairs",
+    "citation": "Jia et al. · Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision",
+    "url": "https://arxiv.org/abs/2102.05918",
+    "concepts": [
+      "align"
+    ]
+  },
+  {
+    "id": "dalle",
+    "year": 2021,
+    "title": "DALL·E · Text-to-image generation",
+    "citation": "Ramesh et al. · Zero-Shot Text-to-Image Generation",
+    "url": "https://arxiv.org/abs/2102.12092",
+    "concepts": [
+      "dalle"
+    ]
+  },
+  {
+    "id": "ldm",
+    "year": 2021,
+    "title": "Latent diffusion · Generating images in a compressed space",
+    "citation": "Rombach et al. · High-Resolution Image Synthesis with Latent Diffusion Models",
+    "url": "https://arxiv.org/abs/2112.10752",
+    "concepts": [
+      "ldm"
     ]
   },
   {
@@ -525,6 +615,36 @@
     ]
   },
   {
+    "id": "blip",
+    "year": 2022,
+    "title": "BLIP · Learning to match and caption images",
+    "citation": "Li et al. · BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation",
+    "url": "https://arxiv.org/abs/2201.12086",
+    "concepts": [
+      "blip"
+    ]
+  },
+  {
+    "id": "flamingo",
+    "year": 2022,
+    "title": "Flamingo · Learning from multimodal examples",
+    "citation": "Alayrac et al. · Flamingo: a Visual Language Model for Few-Shot Learning",
+    "url": "https://arxiv.org/abs/2204.14198",
+    "concepts": [
+      "flamingo"
+    ]
+  },
+  {
+    "id": "clap",
+    "year": 2022,
+    "title": "CLAP · Matching sounds to descriptions",
+    "citation": "Elizalde et al. · CLAP: Learning Audio Concepts From Natural Language Supervision",
+    "url": "https://arxiv.org/abs/2206.04769",
+    "concepts": [
+      "clap"
+    ]
+  },
+  {
     "id": "gpt4",
     "year": 2023,
     "title": "GPT-4 · Multimodal input",
@@ -544,6 +664,46 @@
     "concepts": [
       "ijepa",
       "vjepa2"
+    ]
+  },
+  {
+    "id": "blip2",
+    "year": 2023,
+    "title": "BLIP-2 · Connecting frozen models",
+    "citation": "Li et al. · BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+    "url": "https://arxiv.org/abs/2301.12597",
+    "concepts": [
+      "blip2"
+    ]
+  },
+  {
+    "id": "siglip",
+    "year": 2023,
+    "title": "SigLIP · A pairwise sigmoid loss",
+    "citation": "Zhai et al. · Sigmoid Loss for Language Image Pre-Training",
+    "url": "https://arxiv.org/abs/2303.15343",
+    "concepts": [
+      "siglip"
+    ]
+  },
+  {
+    "id": "llava",
+    "year": 2023,
+    "title": "LLaVA · Visual instruction tuning",
+    "citation": "Liu et al. · Visual Instruction Tuning",
+    "url": "https://arxiv.org/abs/2304.08485",
+    "concepts": [
+      "llava"
+    ]
+  },
+  {
+    "id": "imagebind",
+    "year": 2023,
+    "title": "ImageBind · Six modalities in one space",
+    "citation": "Girdhar et al. · ImageBind: One Embedding Space To Bind Them All",
+    "url": "https://arxiv.org/abs/2305.05665",
+    "concepts": [
+      "imagebind"
     ]
   },
   {
@@ -633,6 +793,27 @@
     "concepts": [
       "vjepa2"
     ]
+  },
+  {
+    "id": "siglip2",
+    "year": 2025,
+    "title": "SigLIP 2 · Multilingual visual representations",
+    "citation": "Tschannen et al. · SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features",
+    "url": "https://arxiv.org/abs/2502.14786",
+    "concepts": [
+      "siglip2"
+    ]
+  },
+  {
+    "id": "qwen-vl",
+    "year": 2025,
+    "title": "Qwen2.5-VL · Documents and video",
+    "citation": "Bai et al. · Qwen2.5-VL Technical Report",
+    "url": "https://arxiv.org/abs/2502.13923",
+    "concepts": [
+      "qwen-vl"
+    ],
+    "kind": "Technical report"
   },
   {
     "id": "jev",

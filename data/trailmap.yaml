@@ -15,6 +15,27 @@
   path: [rnn, lstm, seq2seq, attention, transformer]
   branches: [bert, gpt, t5]
   follow: {gpt: [gpt4]}
+- title: How do we match images and text?
+  path: [devise, clip]
+  branches: [align, siglip]
+  follow: {siglip: [siglip2]}
+  note: "CLIP and ALIGN learn from paired images and text. SigLIP changes the training objective from a batch comparison to a series of pairwise decisions."
+- title: What makes a positive pair?
+  path: [simclr]
+  branches: [clip, clap]
+  follow: {clap: [imagebind]}
+  note: "SimCLR pairs two views of one photo. CLIP pairs a photo with text. CLAP pairs audio with text. ImageBind uses images to connect six modalities."
+- title: How can a model describe a photo?
+  path: [show-tell, blip, blip2]
+  note: "A captioner learns to generate words from images. BLIP also learns to match captions, and BLIP-2 connects a frozen vision encoder to a frozen language model."
+- title: How can we ask about an image?
+  path: [vqa, vilbert]
+  branches: [flamingo, llava]
+  follow: {llava: [qwen-vl]}
+  note: "Question answering tests the model’s ability to use visual evidence. Examples in the prompt and visual instruction tuning offer two ways to guide its answer."
+- title: How does a prompt become a picture?
+  path: [dalle, ldm]
+  note: "The original DALL·E predicts discrete image tokens. Latent diffusion refines a noisy representation over several steps."
 - title: How do we adapt a model?
   path: [gpt3]
   branches: [rag, lora, flan]

@@ -112,3 +112,9 @@
 .trails .clip-demo td.compared { box-shadow:inset 0 0 0 1px var(--reading-link); }
 .trails .clip-demo td.best { background:var(--reading-link); color:var(--theme); font-weight:600; }
 .trails .clip-demo small { display:block; margin-top:.2rem; color:var(--secondary); }
+.trails .trail-grid .calibration-demo { padding:1rem; color:var(--primary); font-variant-numeric:tabular-nums; }
+.trails .calibration-demo figcaption { margin:0; font-size:.95rem; text-align:left; }
+.trails .trail-grid .calibration-demo label { display:block; margin:.85rem 0; text-align:left; }
+.trails .calibration-demo label output { float:right; font-weight:600; }
+.trails .calibration-demo input[type=range] { display:block; width:100%; margin:.25rem 0; accent-color:var(--reading-link); padding:0; cursor:pointer; }
+.trails .cal-result { display:block; font-size:.9rem; color:var(--reading-link); font-weight:600; }

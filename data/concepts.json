@@ -664,7 +664,8 @@
     ],
     "themes": [
       "Inference",
-      "Efficiency"
+      "Efficiency",
+      "Calibration"
     ]
   },
   "jev-study": {
@@ -1603,6 +1604,139 @@
     "themes": [
       "Architecture",
       "Inference"
+    ]
+  },
+  "brier": {
+    "label": "Brier score",
+    "idea": "Suppose a model gives 100 reviews a 90% chance of confirming a tap repair. We expect about 90 genuine matches. The binary Brier score averages the squared difference between each probability and the outcome, coded as 1 or 0. Lower is better.",
+    "limitation": "The score reflects more than calibration. A model that always predicts the overall match rate can be calibrated while doing nothing to distinguish individual reviews.",
+    "diagram": [
+      "calibration-demo"
+    ],
+    "domains": [
+      "Decision Making"
+    ],
+    "themes": [
+      "Calibration",
+      "Evaluation"
+    ]
+  },
+  "platt": {
+    "label": "Platt scaling",
+    "idea": "An SVM score tells us which side of a boundary an example falls on. Fit a sigmoid to held-out scores and labels to estimate the probability of a positive outcome. The original classifier stays fixed.",
+    "limitation": "A single S-shaped curve cannot fit every relationship between scores and observed frequencies.",
+    "diagram": [
+      "SVM decision scores",
+      "Held-out labels",
+      "Fit a sigmoid",
+      "Estimated match probability"
+    ],
+    "domains": [
+      "Decision Making"
+    ],
+    "themes": [
+      "Calibration"
+    ]
+  },
+  "histogram-binning": {
+    "label": "Binning",
+    "idea": "Sort held-out examples by score and split them into groups. If 32 of 40 examples in one group are positive, a new prediction in that group receives a probability of 80%. The paper studied this approach for naïve Bayes.",
+    "limitation": "Small groups give noisy estimates. Large groups can hide differences between examples.",
+    "diagram": [
+      "Sort scores into groups",
+      "One group has 40 reviews",
+      "32 confirmed repairs",
+      "Estimated probability = 80%"
+    ],
+    "domains": [
+      "Decision Making"
+    ],
+    "themes": [
+      "Calibration"
+    ]
+  },
+  "isotonic": {
+    "label": "Isotonic regression",
+    "idea": "Fit a staircase that never decreases as the classifier score rises. If equally sized adjacent groups have positive rates of 70% and 60%, pool them into one step at 65%. The paper also explores combining binary estimates for multiclass problems.",
+    "limitation": "With few calibration examples, the staircase can overfit. Several distinct scores may receive the same probability.",
+    "diagram": [
+      "Groups ordered by score",
+      "40% → 70% → 60% → 90%",
+      "Pool the middle groups",
+      "40% → 65% → 65% → 90%"
+    ],
+    "domains": [
+      "Decision Making"
+    ],
+    "themes": [
+      "Calibration"
+    ]
+  },
+  "temperature": {
+    "label": "Temperature scaling",
+    "idea": "Divide all logits by a single positive temperature before softmax. Fit the temperature on validation data. A temperature above one softens confident predictions while preserving the winning class. A reliability diagram compares confidence with observed accuracy in bins. Expected calibration error (ECE) averages the absolute gaps, weighted by bin size.",
+    "limitation": "A single temperature may hide errors for particular classes or groups. Recheck calibration when the input distribution changes.",
+    "diagram": [
+      "Binary logits [2, 0]",
+      "Original  |  Temperature 2",
+      "[2, 0]  |  [1, 0]",
+      "88.1%  |  73.1%"
+    ],
+    "domains": [
+      "Decision Making"
+    ],
+    "themes": [
+      "Calibration",
+      "Evaluation"
+    ],
+    "aliases": [
+      "ECE",
+      "expected calibration error",
+      "reliability diagram"
+    ]
+  },
+  "p-true": {
+    "label": "P(True)",
+    "idea": "Ask a model to propose an answer, then estimate the probability that this particular answer is correct. Compare those estimates with actual correctness across many questions.",
+    "limitation": "The format of the question matters. A model that estimates confidence well on familiar tasks may be unreliable on a new domain.",
+    "diagram": [
+      "Question",
+      "Generate a candidate answer",
+      "Estimate P(True)",
+      "Compare with verified answers"
+    ],
+    "domains": [
+      "Decision Making",
+      "Language"
+    ],
+    "themes": [
+      "Calibration",
+      "Evaluation"
+    ]
+  },
+  "rlcr": {
+    "label": "RLCR",
+    "idea": "Train a model to give an answer and report how confident it is. RLCR combines a correctness reward with a Brier-based reward for confidence. A wrong answer at 95% confidence incurs a larger squared error than a wrong answer at 55%.",
+    "limitation": "Training needs a reliable correctness signal. A noisy grader can distort both the answers and the confidence estimates.",
+    "diagram": [
+      "Answer and confidence",
+      "Check correctness  |  Score confidence",
+      "Combine rewards",
+      "Update the policy"
+    ],
+    "domains": [
+      "Decision Making",
+      "Language",
+      "Reinforcement Learning"
+    ],
+    "themes": [
+      "Calibration",
+      "Reasoning",
+      "Alignment"
+    ],
+    "aliases": [
+      "2507.16806",
+      "uncertainty"
     ]
   }
 }

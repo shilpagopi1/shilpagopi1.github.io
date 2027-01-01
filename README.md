@@ -52,7 +52,7 @@ The site will be available at https://shilpagopi1.github.io/ after deployment. T
 
 ## Paper Trails
 
-Open `/paper-trails/` with the Hugo server running. The timeline works without JavaScript. Filters, diagrams and the concept map use `assets/trails.js`.
+Open `/paper-trails/` with the Hugo server running. To open a filtered timeline, use `/paper-trails/?domain=Decision+Making&theme=Calibration`. The timeline works without JavaScript. Filters, diagrams and the concept map use `assets/trails.js`.
 
 1. Add a concept to `data/concepts.json` under a unique lowercase slug. Include a unique label, domains, themes, idea, limitation and diagram. Each diagram string is a row. Separate columns with two spaces on either side of a vertical bar. Use `["edge-filter"]` for the interactive CNN example and `["clip-matrix"]` for the CLIP retrieval example. Reserve the empty array for Bag of Words.
 2. Add each publication once to `data/trails.json`. Use a unique ID, earliest public year, title, citation, primary URL and a nonempty list of concept slugs. The first concept supplies the timeline explanation, domains and themes. Domains describe the field (e.g. Language) and themes describe the method or question (e.g. Fine-tuning). All linked concepts list the publication. The optional kind supports `Technical report`, `Report record`, `Textbook`, `Doctoral thesis` and `Model release`. The default is `Research paper`.

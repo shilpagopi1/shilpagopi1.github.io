@@ -1,5 +1,15 @@
 [
   {
+    "id": "brier",
+    "year": 1950,
+    "title": "Brier score · How good are the probabilities?",
+    "citation": "Brier · Verification of Forecasts Expressed in Terms of Probability",
+    "url": "https://journals.ametsoc.org/doi/abs/10.1175/1520-0493%281950%29078%3C0001%3AVOFEIT%3E2.0.CO%3B2",
+    "concepts": [
+      "brier"
+    ]
+  },
+  {
     "id": "bow",
     "year": 1954,
     "title": "Bag of Words",
@@ -202,6 +212,36 @@
     "kind": "Research paper",
     "concepts": [
       "policy-gradient"
+    ]
+  },
+  {
+    "id": "platt",
+    "year": 1999,
+    "title": "Platt scaling · From margins to probabilities",
+    "citation": "Platt · Probabilistic Outputs for Support Vector Machines and Comparisons to Regularized Likelihood Methods",
+    "url": "https://home.cs.colorado.edu/~mozer/Teaching/syllabi/6622/papers/Platt1999.pdf",
+    "concepts": [
+      "platt"
+    ]
+  },
+  {
+    "id": "histogram-binning",
+    "year": 2001,
+    "title": "Histogram binning · Learning from groups of predictions",
+    "citation": "Zadrozny & Elkan · Obtaining Calibrated Probability Estimates from Decision Trees and Naive Bayesian Classifiers",
+    "url": "https://mlanthology.org/icml/2001/zadrozny2001icml-obtaining/",
+    "concepts": [
+      "histogram-binning"
+    ]
+  },
+  {
+    "id": "isotonic",
+    "year": 2002,
+    "title": "Isotonic regression · Calibrating classifier scores",
+    "citation": "Zadrozny & Elkan · Transforming Classifier Scores into Accurate Multiclass Probability Estimates",
+    "url": "https://doi.org/10.1145/775047.775151",
+    "concepts": [
+      "isotonic"
     ]
   },
   {
@@ -421,6 +461,16 @@
     "kind": "Research paper",
     "concepts": [
       "alphazero"
+    ]
+  },
+  {
+    "id": "temperature",
+    "year": 2017,
+    "title": "Temperature scaling · Calibrating neural networks",
+    "citation": "Guo et al. · On Calibration of Modern Neural Networks",
+    "url": "https://arxiv.org/abs/1706.04599",
+    "concepts": [
+      "temperature"
     ]
   },
   {
@@ -645,6 +695,16 @@
     ]
   },
   {
+    "id": "p-true",
+    "year": 2022,
+    "title": "Can a language model assess its own answer?",
+    "citation": "Kadavath et al. · Language Models (Mostly) Know What They Know",
+    "url": "https://arxiv.org/abs/2207.05221",
+    "concepts": [
+      "p-true"
+    ]
+  },
+  {
     "id": "gpt4",
     "year": 2023,
     "title": "GPT-4 · Multimodal input",
@@ -814,6 +874,16 @@
       "qwen-vl"
     ],
     "kind": "Technical report"
+  },
+  {
+    "id": "rlcr",
+    "year": 2025,
+    "title": "RLCR · Reinforcement Learning with Calibration Rewards",
+    "citation": "Damani et al. · Beyond Binary Rewards: Training LMs to Reason About Their Uncertainty",
+    "url": "https://arxiv.org/abs/2507.16806",
+    "concepts": [
+      "rlcr"
+    ]
   },
   {
     "id": "jev",

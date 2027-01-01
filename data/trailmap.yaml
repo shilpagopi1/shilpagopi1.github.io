@@ -44,6 +44,16 @@
 - title: How do models tackle harder problems?
   path: [cot, o1, r1]
   note: "A prompt can demonstrate intermediate steps. The o1 and R1 releases explore training models to reason for longer."
+- title: How reliable is a probability?
+  path: [brier]
+  branches: [platt, histogram-binning]
+  follow: {platt: [temperature], histogram-binning: [isotonic]}
+  note: "Measure probability errors on labelled examples. Then try a smooth curve or a series of steps to recalibrate the scores. Evaluate on fresh data."
+- title: Can a model learn when it might be wrong?
+  inputs: [brier, p-true]
+  bridge: Confidence in an answer
+  path: [rlcr]
+  note: "RLCR rewards both a correct answer and an honest confidence estimate. Jev’s similarly named RLCD is a separate approach."
 - title: How do decision models choose?
   inputs: [bert, flan]
   bridge: Generalist decision models

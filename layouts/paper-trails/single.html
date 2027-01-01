@@ -84,7 +84,7 @@
     <dialog aria-labelledby="trail-title"><form method="dialog"><button>Close ×</button></form><div id="trail-detail"></div></dialog>
   </section>
   <section id="timeline">
-    {{ range sort site.Data.trails "year" }}
+    {{ range $i, $item := sort site.Data.trails "year" }}
       {{ $kind := default "Research paper" .kind }}
       {{ $labels := slice }}
       {{ range .concepts }}
@@ -96,7 +96,7 @@
       {{ with $primary.aliases }}{{ $labels = union $labels . }}{{ end }}
       <div class="trail-row" data-domains="{{ $primary.domains | jsonify }}" data-themes="{{ $primary.themes | jsonify }}" data-primary="{{ index .concepts 0 }}" data-labels="{{ $labels | jsonify }}" id="{{ .id }}">
         <time>{{ .year }}</time>
-        <details {{ if eq .id "bow" }}open{{ end }}>
+        <details {{ if eq $i 0 }}open{{ end }}>
           <summary class="entry-header"><h2>{{ .title }}</h2><span class="trail-kind">{{ $kind }}</span></summary>
           <div class="post-content">
             {{ template "trail-explanation" $primary }}

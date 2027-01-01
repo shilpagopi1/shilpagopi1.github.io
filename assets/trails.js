@@ -94,7 +94,35 @@ function highlightMatch(select) {
     `Best ${byText ? 'photo' : 'caption'} · ${foods[best]} (${candidates[best].toFixed(2)})`;
 }
 
+function calibrationDemo() {
+  return `<figure class="calibration-demo">
+    <figcaption>100 reviews · illustrative data</figcaption>
+    <label>Predicted probability <output></output>
+      <input type="range" min="0" max="100" value="90" aria-label="Predicted probability in percent" data-probability>
+    </label>
+    <label>Confirmed repairs <output></output>
+      <input type="range" min="0" max="100" value="75" aria-label="Confirmed repairs out of 100" data-observed>
+    </label>
+    <output class="cal-result" aria-live="polite"></output>
+  </figure>`;
+}
+function updateCalibration(box) {
+  const predicted = box.querySelector('[data-probability]');
+  const observed = box.querySelector('[data-observed]');
+  const p = predicted.valueAsNumber / 100;
+  const rate = observed.valueAsNumber / 100;
+  const score = rate * (1-p)**2 + (1-rate) * p**2;
+  const gap = predicted.valueAsNumber - observed.valueAsNumber;
+  const status = gap === 0 ? 'Matched in this group' :
+    (gap > 0 ? 'Overestimated' : 'Underestimated') + ' by ' +
+      Math.abs(gap) + (Math.abs(gap) === 1 ? ' percentage point' : ' percentage points');
+  predicted.previousElementSibling.textContent = predicted.value + '%';
+  observed.previousElementSibling.textContent = observed.value + ' / 100';
+  box.querySelector('.cal-result').textContent = status + ' · Brier score ' + score.toFixed(4);
+}
+
 function diagram(rows){
+ if (rows[0] === 'calibration-demo') return calibrationDemo();
  if (rows[0] === 'clip-matrix') return clipMatrix();
  if (rows[0] === 'edge-filter') {
    return `<figure>${edgeExample()}<label>Slide the filter
@@ -151,6 +179,11 @@ for (const box of root.querySelectorAll('[data-diagram]')) {
   box.innerHTML = diagram(JSON.parse(box.dataset.diagram));
 }
 
+root.querySelectorAll('.calibration-demo').forEach(updateCalibration);
+root.addEventListener('input', event => {
+  const box = event.target.closest('.calibration-demo');
+  if (box) updateCalibration(box);
+});
 root.querySelectorAll('.clip-demo select').forEach(highlightMatch);
 root.addEventListener('change', event => {
   if (event.target.matches('.clip-demo select')) highlightMatch(event.target);
@@ -230,6 +263,14 @@ for (const button of root.querySelectorAll('[data-node]')) {
     modal.showModal();
   };
 }
-setDomain('All');
+// Allow direct links to a domain and theme while keeping the default timeline.
+const params = new URLSearchParams(location.search);
+const domains = [...el('domains').querySelectorAll('button')];
+const requested = domains.find(button => button.textContent === params.get('domain'));
+(requested || domains[0]).click();
+if ([...theme.options].some(option => option.value === params.get('theme'))) {
+  theme.value = params.get('theme');
+  filterPapers();
+}
 root.querySelector('.trail-controls').hidden = false;
 })();

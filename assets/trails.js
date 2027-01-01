@@ -6,9 +6,9 @@ for(let j=0;j<20;j++){
  for(let i=0;i<=100;i++){
  let x=12+i*4.45,y=90+Math.sin(i*.074+j*.105)* (24+41*Math.sin(i*.0314))+(j-10)*2.6;
  points.push(x+','+y);
- if((i*7+j*13)%43===0)art+='<circle cx="'+x+'" cy="'+y+'" r="'+(j%4+1)+'" fill="var(--trail-blue)"/>';
+ if((i*7+j*13)%43===0)art+='<circle cx="'+x+'" cy="'+y+'" r="'+(j%4+1)+'" fill="var(--reading-link)"/>';
  }
- art+='<polyline points="'+points.join(' ')+'" fill="none" stroke="var(--trail-blue)" opacity=".48" stroke-width=".85"/>';
+ art+='<polyline points="'+points.join(' ')+'" fill="none" stroke="var(--reading-link)" opacity=".48" stroke-width=".85"/>';
 }
 el('art').innerHTML=art;
 function diagram(rows){
